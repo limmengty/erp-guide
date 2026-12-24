@@ -1,0 +1,63 @@
+{
+  "people": {
+    "make": {
+      "sup": {
+        "name": "Supplier",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Sends goods and a bill"],
+        "docs": "Supplier"
+      },
+      "cus": {
+        "name": "Customer",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Orders, receives goods and pays"],
+        "docs": "Customer"
+      },
+      "off": {
+        "name": "Planning office",
+        "module": "Buying, Planning",
+        "who": "Plans sales, buying and production",
+        "does": ["Release orders", "Start production", "Buy raw material"],
+        "docs": "Sales Order, Work Order, BOM"
+      },
+      "rep": {
+        "name": "Sales",
+        "module": "CRM, Selling",
+        "who": "Sales staff",
+        "does": ["Take orders"],
+        "docs": "Quotation, Sales Order"
+      },
+      "wh": {
+        "name": "Warehouse",
+        "module": "Stock",
+        "who": "Stock keepers",
+        "does": ["Hold raw material and finished goods"],
+        "docs": "Stock Entry, Delivery Note"
+      },
+      "drv": {
+        "name": "Driver",
+        "module": "Stock",
+        "who": "Delivers finished goods",
+        "does": ["Deliver to customers"],
+        "docs": "Delivery Trip"
+      },
+      "ext": {
+        "name": "Production",
+        "module": "Manufacturing",
+        "who": "Production staff",
+        "does": ["Turn raw material into products", "Record time on each job"],
+        "docs": "Work Order, Job Card, Stock Entry"
+      },
+      "acc": {
+        "name": "Accounts",
+        "module": "Accounting",
+        "who": "The accountant",
+        "does": ["Bill what was delivered", "Record payments", "Record supplier bills and pay them"],
+        "asks": ["Change an order", "Change a credit limit: owner"],
+        "docs": "Sales Invoice, Payment Entry, Purchase Invoice"
+      }
+    }
+  }
+}

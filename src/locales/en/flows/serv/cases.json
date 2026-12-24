@@ -1,0 +1,50 @@
+{
+  "flow": {
+    "serv": {
+      "job": {
+        "name": "A customer needs a service",
+        "intro": "There is no warehouse. The company sells time, so hours take the place of stock.",
+        "meters": ["Hours recorded", "Customer owes", "Cash"],
+        "question": "What is the bill based on?",
+        "answers": ["The hours recorded", "The number of tasks", "The project length"],
+        "steps": [
+          {
+            "label": "A customer asks for help",
+            "lead": "Agree the work and the price.",
+            "how": "Make a quotation, then Submit.",
+            "more": "Sales agrees the work and the price: 20 hours at $30."
+          },
+          {
+            "label": "The work is confirmed",
+            "lead": "Planning can start.",
+            "how": "Make the sales order, then Submit.",
+            "more": "The project manager can start planning."
+          },
+          {
+            "label": "The project gets its tasks",
+            "lead": "Each task has a person and a date.",
+            "how": "Make the project and add tasks."
+          },
+          {
+            "label": "The team does the work",
+            "lead": "The team records its time.",
+            "how": "Fill in the timesheet, then Submit.",
+            "more": "The team records its hours. They are the base for the bill."
+          },
+          {
+            "label": "The accountant bills the hours",
+            "lead": "20 hours at $30 is $600, before tax.",
+            "how": "Make the invoice from the timesheet, then Submit."
+          },
+          {
+            "label": "Record the payment",
+            "title": "The customer pays",
+            "lead": "The debt is cleared and cash goes up.",
+            "how": "Make a payment from the invoice, then Submit.",
+            "more": "The accountant records the money. The customer’s debt goes back down."
+          }
+        ]
+      }
+    }
+  }
+}

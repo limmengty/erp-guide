@@ -1,0 +1,75 @@
+/* Colours follow Frappe greys. The one accent is the brand colour. */
+:root {
+  color-scheme: dark;
+  --base: light-dark(#fff, #171717);
+  --g1: light-dark(#f8f8f8, #1f1f1f);
+  --g2: light-dark(#f3f3f3, #292929);
+  --ink: light-dark(#171717, #e2e2e2);
+  --dim: light-dark(#5f5f5f, #a3a3a3);
+  --faint: light-dark(#707070, #8f8f8f);
+  --back: light-dark(#f3f3f3, #0e0e0e);
+  --line: light-dark(#e2e2e2, #333);
+  --line2: light-dark(#b5b5b5, #5a5a5a);
+  --acc: light-dark(#1c3957, #6cafca);
+  --onacc: light-dark(#fff, #171717);
+  --acc0: light-dark(#1c3957, #4d8fab);
+  --pt: light-dark(#f4f5f7, #232527);
+  --pl: light-dark(#dfe2e6, #1b1d1f);
+  --pr: light-dark(#cdd1d7, #151718);
+  --qt: light-dark(#fafafb, #1e2022);
+  --road: light-dark(#dcdfe4, #34373a);
+  --bt0: light-dark(#fff, #565b60);
+  --bl0: light-dark(#e9ebee, #464a4f);
+  --br0: light-dark(#d0d4da, #373b3f);
+  --kt0: light-dark(#b9bfc7, #747a81);
+  --kl0: light-dark(#8d95a0, #5f656c);
+  --kr0: light-dark(#747c88, #4d5258);
+  --dr0: light-dark(#5d6570, #202326);
+  --gs0: light-dark(#b4c3d1, #7d8d9b);
+  --sh: light-dark(#1c395714, #0004);
+  --ct0: light-dark(#ecd2a4, #c2a571);
+  --cl0: light-dark(#d9b982, #a88c5a);
+  --cr0: light-dark(#bd9a62, #8a7145);
+  --tp0: light-dark(#b58f55, #7d653c);
+  --mt0: light-dark(#f0d483, #d3b45c);
+  --ml0: light-dark(#c9a23f, #98792c);
+  --logo1: light-dark(#6cafca, #8cc6dc);
+  --logo2: light-dark(#2f6485, #4d8fab);
+  --logo3: light-dark(#1c3957, #2c5f7d);
+  --white: #fff;
+  --black: #000;
+  --gs-lit: #dfe9f0;
+  --dr-lit: #0b1a29;
+  --paper-side: #cfd3d8;
+  --tyre: #333;
+  --hub: #aaa;
+  --gleam: #ffffff2e;
+  --edge: #0000001f;
+
+  --bad: light-dark(#b52a2a, #f0908a);
+  --scrim: #0006;
+  --shadow-s: 0 1px 2px #0002;
+  --shadow-m: 0 8px 24px #0000002e;
+  --shadow-l: 0 12px 40px #0000004d;
+
+  /* xs: small marks, s: inside a control, m: control, l: card and popup */
+  --round-xs: 2px;
+  --round-s: 6px;
+  --round-m: 8px;
+  --round-l: 12px;
+
+  /* xs: slim bar, s: notes, m: text, l: lead and phone fields, xl: app name, 2xl: title, 3xl: figures */
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+
+  --font: 'Inter Variable', 'Noto Sans Khmer Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}

@@ -1,0 +1,103 @@
+{
+  "people": ["rep", "ssv", "off", "own", "wh", "ssu", "drv", "till", "acc", "adm"],
+  "groups": [
+    {
+      "id": "customers-and-orders",
+      "docs": {
+        "Lead": ["make", "make", "make", "make", "none", "none", "none", "none", "none", "make"],
+        "Customer": ["change", "make", "make", "make", "see", "see", "see", "see", "see", "see"],
+        "Quotation": ["full", "full", "full", "full", "none", "none", "none", "none", "see", "see"],
+        "Sales Order": ["make", "make", "full", "full", "see", "see", "none", "none", "see", "see"],
+        "Item Price": ["see", "see", "see", "make", "none", "none", "none", "see", "see", "see"],
+        "Pricing Rule": ["none", "none", "none", "make", "none", "none", "none", "none", "see", "make"]
+      }
+    },
+    {
+      "id": "delivery",
+      "docs": {
+        "Pick List": ["see", "see", "see", "full", "full", "full", "see", "none", "see", "see"],
+        "Delivery Note": ["see", "see", "see", "full", "full", "full", "see", "none", "see", "see"],
+        "Delivery Trip": ["none", "none", "see", "full", "full", "full", "submit", "none", "see", "see"],
+        "Vehicle": ["none", "none", "see", "see", "see", "see", "see", "none", "see", "make"],
+        "Driver": ["none", "none", "see", "see", "see", "see", "see", "none", "see", "make"]
+      }
+    },
+    {
+      "id": "buying",
+      "docs": {
+        "Supplier": ["none", "none", "see", "make", "see", "see", "none", "none", "see", "see"],
+        "Material Request": ["none", "none", "full", "full", "full", "full", "none", "none", "see", "see"],
+        "Request for Quotation": ["none", "none", "make", "full", "see", "see", "none", "none", "none", "none"],
+        "Supplier Quotation": ["none", "none", "submit", "full", "see", "see", "none", "none", "none", "none"],
+        "Purchase Order": ["none", "none", "full", "full", "see", "see", "none", "none", "see", "see"],
+        "Purchase Receipt": ["none", "none", "full", "full", "full", "full", "none", "none", "see", "see"],
+        "Landed Cost Voucher": ["none", "none", "none", "full", "none", "full", "none", "none", "none", "none"]
+      }
+    },
+    {
+      "id": "stock",
+      "docs": {
+        "Item": ["see", "see", "see", "see", "see", "see", "none", "see", "see", "make"],
+        "Warehouse": ["see", "see", "see", "see", "see", "see", "none", "see", "see", "make"],
+        "Batch": ["none", "none", "see", "make", "make", "make", "none", "see", "see", "make"],
+        "Stock Entry": ["none", "none", "see", "full", "full", "full", "none", "none", "see", "see"],
+        "Stock Reconciliation": ["none", "none", "see", "full", "make", "full", "none", "none", "see", "see"]
+      }
+    },
+    {
+      "id": "money",
+      "docs": {
+        "Sales Invoice": ["see", "see", "none", "see", "none", "none", "none", "submitOwn", "full", "none"],
+        "Payment Entry": ["none", "none", "none", "see", "none", "none", "none", "none", "full", "none"],
+        "Purchase Invoice": ["none", "none", "see", "see", "none", "none", "none", "none", "full", "none"],
+        "Journal Entry": ["none", "none", "none", "see", "none", "none", "none", "none", "full", "none"],
+        "Currency Exchange": ["see", "see", "see", "see", "none", "none", "none", "none", "make", "none"],
+        "Bank Clearance": ["none", "none", "none", "none", "none", "none", "none", "none", "make", "none"]
+      }
+    },
+    {
+      "id": "shop-counter",
+      "docs": {
+        "POS Opening Entry": ["none", "none", "none", "full", "none", "none", "none", "submitOwn", "see", "see"],
+        "POS Invoice": ["see", "see", "see", "see", "none", "none", "none", "submitOwn", "full", "none"],
+        "POS Closing Entry": ["none", "none", "none", "full", "none", "none", "none", "submitOwn", "see", "see"]
+      }
+    },
+    {
+      "id": "setup",
+      "docs": {
+        "User": ["none", "none", "none", "none", "none", "none", "none", "none", "none", "make"],
+        "User Permission": ["none", "none", "none", "none", "none", "none", "none", "none", "none", "make"]
+      }
+    }
+  ],
+  "approvals": [
+    { "doc": "Sales Order", "action": "Submit for Validation", "who": ["rep", "ssv", "off", "own"], "case": "order" },
+    { "doc": "Sales Order", "action": "Release", "who": ["off"], "case": "order" },
+    { "doc": "Sales Order", "action": "Send to Credit Approval", "who": ["off"], "case": "debt" },
+    { "doc": "Sales Order", "action": "Approve and Release", "who": ["own"], "case": "over" },
+    { "doc": "Sales Order", "action": "Reject", "who": ["off", "own"], "case": "wrong" },
+    { "doc": "Sales Order", "action": "Revise", "who": ["rep", "ssv", "off", "own"], "case": "wrong" },
+    { "doc": "Sales Order", "action": "Cancel", "who": ["off"], "case": "cancel" },
+    { "doc": "Purchase Order", "action": "Submit (up to $1,000)", "who": ["off", "own"], "case": "buy" },
+    { "doc": "Purchase Order", "action": "Submit for Approval (over $1,000)", "who": ["off", "own"], "case": "bigbuy" },
+    { "doc": "Purchase Order", "action": "Approve", "who": ["own"], "case": "bigbuy" },
+    { "doc": "Purchase Order", "action": "Reject", "who": ["own"], "case": "bigbuy" },
+    { "doc": "Purchase Order", "action": "Revise", "who": ["off", "own"], "case": "bigbuy" },
+    { "doc": "Purchase Order", "action": "Cancel", "who": ["own"], "case": "cancelpo" },
+    { "doc": "Pick List", "action": "Submit", "who": ["wh", "ssu", "own"], "case": "order" },
+    { "doc": "Pick List", "action": "Request Override", "who": ["wh", "ssu", "own"], "case": "batch" },
+    { "doc": "Pick List", "action": "Approve Override", "who": ["ssu", "own"], "case": "batch" },
+    { "doc": "Pick List", "action": "Reject", "who": ["ssu", "own"], "case": "batch" },
+    { "doc": "Pick List", "action": "Cancel", "who": ["ssu", "own"], "case": "cancel" },
+    { "doc": "Stock Entry", "action": "Submit (transfer)", "who": ["wh", "ssu", "own"], "case": "move" },
+    { "doc": "Stock Entry", "action": "Request Write-off", "who": ["wh", "ssu", "own"], "case": "damage" },
+    { "doc": "Stock Entry", "action": "Approve Write-off", "who": ["ssu", "own"], "case": "damage" },
+    { "doc": "Stock Entry", "action": "Request Stock-in", "who": ["wh", "ssu", "own"], "case": "found" },
+    { "doc": "Stock Entry", "action": "Approve Stock-in", "who": ["ssu", "own"], "case": "found" },
+    { "doc": "Stock Entry", "action": "Request Repack", "who": ["wh", "ssu", "own"], "case": "repack" },
+    { "doc": "Stock Entry", "action": "Approve Repack", "who": ["ssu", "own"], "case": "repack" },
+    { "doc": "Stock Entry", "action": "Reject", "who": ["ssu", "own"], "case": "damage" },
+    { "doc": "Stock Entry", "action": "Cancel", "who": ["ssu", "own"], "case": "undo" }
+  ]
+}

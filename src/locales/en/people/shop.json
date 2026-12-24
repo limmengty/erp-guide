@@ -1,0 +1,49 @@
+{
+  "people": {
+    "shop": {
+      "sup": {
+        "name": "Supplier",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Sends goods and a bill"],
+        "docs": "Supplier"
+      },
+      "cus": {
+        "name": "Customer",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Orders, receives goods and pays"],
+        "docs": "Customer"
+      },
+      "off": {
+        "name": "Back office",
+        "module": "Buying",
+        "who": "Buys goods for the shop",
+        "does": ["Order goods from suppliers"],
+        "docs": "Purchase Order"
+      },
+      "wh": {
+        "name": "Shop stock",
+        "module": "Stock",
+        "who": "Stock staff",
+        "does": ["Receive goods", "Fill the shelves"],
+        "docs": "Purchase Receipt, Stock Entry"
+      },
+      "drv": {
+        "name": "Till",
+        "module": "Point of Sale",
+        "who": "The cashier",
+        "does": ["Open and close the shift", "Sell and take payment", "Take returns"],
+        "asks": ["Undo a closing: owner"],
+        "docs": "POS Opening Entry, POS Invoice, POS Closing Entry"
+      },
+      "acc": {
+        "name": "Accounts",
+        "module": "Accounting",
+        "who": "The accountant",
+        "does": ["Check each shift’s cash", "Record supplier bills"],
+        "docs": "Sales Invoice, Payment Entry"
+      }
+    }
+  }
+}

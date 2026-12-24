@@ -1,0 +1,194 @@
+{
+  "flow": {
+    "trade": {
+      "newshop": {
+        "name": "New shop found by a rep",
+        "title": "A rep finds a new shop",
+        "intro": "A rep finds the shop. The office makes it a real customer, so the details are checked once.",
+        "meters": ["Customers", "Waiting leads"],
+        "question": "Who turns a lead into a customer?",
+        "answers": ["Sales rep", "Back office", "Accountant"],
+        "steps": [
+          {
+            "label": "Write down the shop",
+            "title": "The rep meets a new shop",
+            "lead": "Name and phone number. Not a customer yet.",
+            "how": "Leads: Add Lead, then Save."
+          },
+          {
+            "label": "Check for duplicates",
+            "title": "The office checks it",
+            "lead": "Is it new? Is anything missing?",
+            "how": "Open the lead and look for the same name or phone."
+          },
+          {
+            "label": "Make the customer",
+            "title": "The lead becomes a customer",
+            "lead": "The office sets the price list and the rep.",
+            "how": "Lead: Create, then Customer. Check the Sales Team, then Save.",
+            "note": "The lead’s owner becomes the shop’s rep and gets access. Tested here; not on the servers yet. Until then an admin gives access by hand."
+          },
+          {
+            "label": "Start selling",
+            "title": "The rep can sell to it",
+            "lead": "The shop is now in the rep’s list.",
+            "how": "Open the customer and start an order."
+          }
+        ]
+      },
+      "badlead": {
+        "name": "Duplicate shop",
+        "title": "The lead is already a customer",
+        "intro": "Two records for one shop split its orders and its debt. The office stops that here.",
+        "meters": ["Customers", "Waiting leads"],
+        "steps": [
+          {
+            "label": "Add the shop",
+            "title": "The rep adds a shop",
+            "lead": "The rep does not know the office already serves it.",
+            "how": "Leads: Add Lead, then Save."
+          },
+          {
+            "label": "Find the same shop",
+            "title": "The office finds the same shop",
+            "lead": "Same phone number, so no new customer is made.",
+            "how": "Search Customers by name and phone."
+          },
+          {
+            "label": "Close the lead",
+            "title": "The office closes the lead",
+            "lead": "The rep hears who already looks after the shop.",
+            "how": "Set the lead’s status to Do Not Contact and add a comment."
+          }
+        ]
+      },
+      "walkcust": {
+        "name": "New customer by phone",
+        "title": "A new customer calls the office",
+        "intro": "No lead is needed. The office can add the customer straight away.",
+        "meters": ["Customers"],
+        "steps": [
+          {
+            "label": "Take the call",
+            "title": "A company calls the office",
+            "lead": "The office asks for the name, address and tax number.",
+            "how": "Customers: Add Customer."
+          },
+          {
+            "label": "Save the customer",
+            "title": "The office saves the customer",
+            "lead": "Price list, payment terms and the rep are set.",
+            "how": "Fill in Sales Team with the rep, then Save."
+          },
+          {
+            "label": "Set the credit limit",
+            "title": "The owner sets the credit limit",
+            "lead": "How much may this shop owe?",
+            "how": "Customer: Accounting tab, Credit Limit. Save.",
+            "note": "Today the back office can set it too. Limiting this to the owner is still open."
+          }
+        ]
+      },
+      "ssvcust": {
+        "name": "New customer for the team",
+        "title": "The sales supervisor adds a customer",
+        "intro": "The sales supervisor can add customers for the whole team. A rep cannot.",
+        "meters": ["Customers"],
+        "steps": [
+          {
+            "label": "Ask for help",
+            "title": "A rep asks for help",
+            "lead": "A big shop wants to start today.",
+            "how": "Tell the supervisor which lead it is."
+          },
+          {
+            "label": "Add the customer",
+            "title": "The supervisor adds the customer",
+            "lead": "The supervisor checks for duplicates first.",
+            "how": "Lead: Create, then Customer. Save."
+          },
+          {
+            "label": "Take over the shop",
+            "title": "The rep gets the shop",
+            "lead": "The rep named in Sales Team can sell to it.",
+            "how": "Choose the rep in Sales Team, then Save."
+          }
+        ]
+      },
+      "changerep": {
+        "name": "Change of sales rep",
+        "title": "A shop moves to another rep",
+        "intro": "A rep sees only the shops in their name. Changing the name changes who sees the shop.",
+        "meters": ["Shops of the old rep", "Shops of the new rep"],
+        "steps": [
+          {
+            "label": "Ask for the change",
+            "title": "The supervisor asks for the change",
+            "lead": "A rep left, or an area changed.",
+            "how": "Tell the office which shop and which rep."
+          },
+          {
+            "label": "Change the rep",
+            "title": "The office changes the rep",
+            "lead": "The supervisor or the owner can do this too.",
+            "how": "Customer: change Sales Team, then Save.",
+            "note": "The access changes by itself. Tested here; not on the servers yet."
+          },
+          {
+            "label": "See the new shop",
+            "title": "The new rep sees the shop",
+            "lead": "The old orders come with it.",
+            "how": "Open Customers."
+          }
+        ]
+      },
+      "address": {
+        "name": "New address or phone",
+        "title": "A shop changes its address or phone",
+        "intro": "A wrong address costs a truck run. The rep can correct it at the shop.",
+        "meters": ["Addresses to correct"],
+        "steps": [
+          {
+            "label": "Hear the new address",
+            "title": "The shop tells the rep",
+            "lead": "The shop moved to another street.",
+            "how": "Open the customer, then Address and Contacts."
+          },
+          {
+            "label": "Correct it",
+            "title": "The rep corrects it",
+            "lead": "New deliveries use the new address.",
+            "how": "Change the address, then Save."
+          }
+        ]
+      },
+      "limit": {
+        "name": "Higher credit limit",
+        "title": "A shop needs a higher credit limit",
+        "intro": "The credit limit is how much a shop may owe. It is the owner’s decision.",
+        "meters": ["Credit limit", "Customer owes"],
+        "steps": [
+          {
+            "label": "Look at the debt",
+            "title": "The shop wants to buy more",
+            "lead": "It pays on time, but is near its limit.",
+            "how": "Open the customer and see what it owes."
+          },
+          {
+            "label": "Ask the owner",
+            "title": "The rep asks the owner",
+            "lead": "The rep explains why the shop is safe.",
+            "how": "Add a comment on the customer."
+          },
+          {
+            "label": "Raise the limit",
+            "title": "The owner raises the limit",
+            "lead": "The owner looks at the payment history first.",
+            "how": "Customer: Accounting tab, Credit Limit. Save.",
+            "note": "Today reps and the back office can change it too. This is an open point for the company."
+          }
+        ]
+      }
+    }
+  }
+}

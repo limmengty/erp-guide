@@ -1,0 +1,190 @@
+[
+  {
+    "id": "buy",
+    "meters": [10, "$0", "$800"],
+    "pile": true,
+    "quiz": { "answer": 2, "step": 4 },
+    "steps": [
+      { "from": "wh", "to": "off", "road": "ow", "cargo": "order", "doc": "Material Request", "status": "Pending" },
+      { "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order", "status": "Approved" },
+      {
+        "from": "sup",
+        "to": "wh",
+        "road": "sw",
+        "cargo": "goods",
+        "doc": "Purchase Receipt",
+        "status": "To Bill",
+        "set": { "0": 60 }
+      },
+      {
+        "from": "sup",
+        "to": "acc",
+        "road": "as",
+        "cargo": "order",
+        "doc": "Purchase Invoice",
+        "status": "Unpaid",
+        "set": { "1": "$495" }
+      },
+      {
+        "from": "acc",
+        "to": "sup",
+        "road": "as",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "status": "Paid",
+        "set": { "1": "$0", "2": "$305" }
+      }
+    ]
+  },
+  {
+    "id": "bigbuy",
+    "meters": ["$1,000", "$2,200"],
+    "steps": [
+      {
+        "from": "off",
+        "to": "own",
+        "road": "oa",
+        "cargo": "order",
+        "doc": "Purchase Order",
+        "status": "Pending Approval"
+      },
+      {
+        "from": "own",
+        "to": "own",
+        "cargo": "order",
+        "doc": "Purchase Order",
+        "status": "Pending Approval",
+        "choices": [
+          [{ "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order", "status": "Approved" }],
+          [
+            { "from": "own", "to": "off", "road": "oa", "cargo": "order", "doc": "Purchase Order", "status": "Rejected" },
+            {
+              "from": "off",
+              "to": "own",
+              "road": "oa",
+              "cargo": "order",
+              "doc": "Purchase Order",
+              "status": "Pending Approval",
+              "set": { "1": "$1,650" }
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compare",
+    "meters": [0],
+    "steps": [
+      { "from": "off", "to": "own", "road": "oa", "cargo": "order", "doc": "Request for Quotation", "status": "Draft" },
+      {
+        "from": "own",
+        "to": "sup",
+        "road": "us",
+        "cargo": "order",
+        "doc": "Request for Quotation",
+        "status": "Submitted"
+      },
+      {
+        "from": "sup",
+        "to": "off",
+        "road": "os",
+        "cargo": "order",
+        "doc": "Supplier Quotation",
+        "status": "Submitted",
+        "set": { "0": 2 }
+      },
+      { "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order", "status": "Approved" }
+    ]
+  },
+  {
+    "id": "baddel",
+    "meters": [10, 0, 50],
+    "pile": true,
+    "steps": [
+      { "from": "sup", "to": "wh", "road": "sw", "cargo": "goods", "doc": "Purchase Receipt" },
+      {
+        "from": "wh",
+        "to": "wh",
+        "cargo": "goods",
+        "doc": "Purchase Receipt",
+        "status": "To Bill",
+        "set": { "0": 55, "1": 3, "2": 2 }
+      },
+      { "from": "wh", "to": "off", "road": "ow", "cargo": "order", "doc": "Purchase Receipt" },
+      {
+        "from": "off",
+        "to": "sup",
+        "road": "os",
+        "cargo": "order",
+        "doc": "Purchase Order",
+        "status": "To Receive and Bill"
+      }
+    ]
+  },
+  {
+    "id": "sendback",
+    "meters": [3, "$495"],
+    "pile": true,
+    "steps": [
+      {
+        "from": "wh",
+        "to": "sup",
+        "road": "sw",
+        "cargo": "goods",
+        "doc": "Purchase Receipt",
+        "status": "Return",
+        "set": { "0": 0 }
+      },
+      {
+        "from": "acc",
+        "to": "sup",
+        "road": "as",
+        "cargo": "order",
+        "doc": "Purchase Invoice",
+        "status": "Return",
+        "set": { "1": "$465.30" }
+      }
+    ]
+  },
+  {
+    "id": "newsup",
+    "meters": [10],
+    "steps": [
+      { "from": "off", "to": "own", "road": "oa", "cargo": "order", "doc": "Supplier" },
+      { "from": "own", "to": "own", "cargo": "order", "doc": "Supplier", "set": { "0": 11 } },
+      { "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order", "status": "Draft" }
+    ]
+  },
+  {
+    "id": "landed",
+    "meters": ["$9.00"],
+    "steps": [
+      { "from": "sup", "to": "wh", "road": "sw", "cargo": "goods", "doc": "Purchase Receipt", "status": "To Bill" },
+      {
+        "from": "ssu",
+        "to": "ssu",
+        "cargo": "goods",
+        "doc": "Landed Cost Voucher",
+        "status": "Submitted",
+        "set": { "0": "$10.00" }
+      }
+    ]
+  },
+  {
+    "id": "cancelpo",
+    "meters": ["Approved"],
+    "steps": [
+      { "from": "off", "to": "own", "road": "oa", "cargo": "order", "doc": "Purchase Order", "status": "Approved" },
+      {
+        "from": "own",
+        "to": "own",
+        "cargo": "order",
+        "doc": "Purchase Order",
+        "status": "Cancelled",
+        "set": { "0": "Cancelled" }
+      },
+      { "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order" }
+    ]
+  }
+]

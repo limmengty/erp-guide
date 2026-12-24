@@ -1,0 +1,87 @@
+{
+  "flow": {
+    "shop": {
+      "shift": {
+        "name": "A shift at the till",
+        "intro": "There is no order and no delivery. Customer, goods and money meet at the till.",
+        "meters": ["Bottles for sale", "Cash in drawer", "Sales in the books"],
+        "question": "When do sales reach the books?",
+        "answers": ["At each sale", "When the shift closes", "When the shift opens"],
+        "steps": [
+          {
+            "label": "Open the shift",
+            "title": "The cashier opens the shift",
+            "lead": "Count the starting cash.",
+            "how": "Enter the opening amount, then Submit.",
+            "more": "The cashier counts the starting cash."
+          },
+          {
+            "label": "Sell 2 bottles",
+            "title": "A customer buys 2 bottles",
+            "lead": "Goods and money change hands together.",
+            "how": "Scan the items, take the payment, complete the order.",
+            "more": "The customer pays $5 and leaves with the goods."
+          },
+          {
+            "label": "Close the shift",
+            "title": "The cashier closes the shift",
+            "lead": "Count the drawer and explain any gap.",
+            "how": "Enter the counted cash, then Submit.",
+            "more": "The cashier counts the drawer and explains any difference."
+          },
+          {
+            "label": "Make one invoice",
+            "title": "All sales become one invoice",
+            "lead": "One document for the whole shift.",
+            "how": "Made automatically at closing.",
+            "more": "The system adds up the whole shift. The accountant checks one document, not every sale."
+          }
+        ]
+      },
+      "buy": {
+        "name": "Stock is running low",
+        "intro": "Buying works the same way as in a trading company.",
+        "meters": ["Bottles for sale", "We owe", "Cash"],
+        "question": "When does stock go up?",
+        "answers": ["When we order", "When the goods arrive", "When we pay"],
+        "steps": [
+          {
+            "label": "Ask for more goods",
+            "title": "The warehouse asks for goods",
+            "lead": "Stock is low, so the keeper asks to buy more.",
+            "how": "Add the items and quantities, then Submit.",
+            "more": "Stock is low. The keeper asks the office to buy 100 bottles ($100 plus 10% VAT)."
+          },
+          {
+            "label": "Order from the supplier",
+            "title": "The office orders from the supplier",
+            "lead": "A promise to buy. Nothing is owed yet.",
+            "how": "Make the order from the request, then Submit.",
+            "more": "Nothing has arrived and nothing is owed yet. It is a promise to buy.",
+            "note": "Over $1,000, or $0: the owner must approve before it goes to the supplier."
+          },
+          {
+            "label": "Receive the goods",
+            "title": "The goods arrive",
+            "lead": "The keeper counts them. Stock goes up now.",
+            "how": "Make the receipt from the purchase order, then Submit.",
+            "more": "The keeper counts them and writes the batch and expiry date. Stock goes up now."
+          },
+          {
+            "label": "Record the bill",
+            "title": "The supplier’s bill comes in",
+            "lead": "Now we owe the supplier.",
+            "how": "Make the invoice from the receipt, then Submit.",
+            "more": "The accountant checks the bill against the goods received. Now we owe the supplier."
+          },
+          {
+            "label": "Pay the supplier",
+            "title": "We pay the supplier",
+            "lead": "The debt is cleared and cash goes down.",
+            "how": "Make a payment from the invoice, then Submit."
+          }
+        ]
+      }
+    }
+  }
+}

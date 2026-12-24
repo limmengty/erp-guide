@@ -1,0 +1,77 @@
+{
+  "flow": {
+    "make": {
+      "order": {
+        "name": "Making an order",
+        "intro": "A factory adds one place to the map: production. Raw material goes in, finished goods come out.",
+        "meters": ["Raw material, kg", "Finished cartons", "Customer owes"],
+        "question": "When do finished cartons enter stock?",
+        "answers": ["When the order arrives", "When production starts", "When they come back from production"],
+        "steps": [
+          {
+            "label": "A customer orders 20 cartons",
+            "lead": "Not in stock, so they must be made.",
+            "how": "Make the sales order, then Submit.",
+            "more": "They are not in stock, so they must be made."
+          },
+          {
+            "label": "Planning looks at the order",
+            "lead": "20 cartons need 40 kg of material.",
+            "how": "Check the BOM and the stock.",
+            "more": "The recipe, called a BOM, says 20 cartons need 40 kg."
+          },
+          {
+            "label": "Planning starts production",
+            "lead": "What to make, how many, by when.",
+            "how": "Make the work order, then Submit.",
+            "more": "The work order says what to make, how many and by when."
+          },
+          {
+            "label": "Raw material goes to production",
+            "lead": "40 kg leave the shelf.",
+            "how": "Choose Material Transfer for Manufacture.",
+            "more": "40 kg leave the raw material shelf."
+          },
+          {
+            "label": "The team does the work",
+            "lead": "The team records its time.",
+            "how": "Start and finish each job card.",
+            "more": "Each step, such as mixing or packing, can record its time."
+          },
+          {
+            "label": "Finished goods come back",
+            "lead": "20 new cartons go on the shelf.",
+            "how": "Choose Manufacture, then Submit."
+          },
+          {
+            "label": "Hand over the goods",
+            "title": "The goods leave",
+            "lead": "Stock goes down now, not when the order was made.",
+            "how": "Make the note from the pick list, then Submit.",
+            "more": "The keeper hands over 20 cartons. Stock goes down at this moment, not when the order was made."
+          },
+          {
+            "label": "Deliver to the shop",
+            "title": "The driver delivers",
+            "lead": "One trip, many stops. Each shop is marked.",
+            "how": "Tick Visited at each stop.",
+            "more": "One trip can have many stops. The driver marks each shop."
+          },
+          {
+            "label": "The accountant bills the customer",
+            "lead": "Now the customer owes money.",
+            "how": "Make the invoice from the delivery note, then Submit.",
+            "more": "The order is $400 plus 10% VAT."
+          },
+          {
+            "label": "Record the payment",
+            "title": "The customer pays",
+            "lead": "The debt is cleared and cash goes up.",
+            "how": "Make a payment from the invoice, then Submit.",
+            "more": "The accountant records the money. The customer’s debt goes back down."
+          }
+        ]
+      }
+    }
+  }
+}

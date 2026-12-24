@@ -1,0 +1,50 @@
+[
+  {
+    "id": "shift",
+    "meters": [100, "$0", "$0"],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 4 },
+    "steps": [
+      { "from": "till", "to": "till", "cargo": "order", "doc": "POS Opening Entry", "status": "Open", "set": { "1": "$20" } },
+      {
+        "from": "till",
+        "to": "cus",
+        "road": "ct",
+        "cargo": "goods",
+        "doc": "POS Invoice",
+        "status": "Paid",
+        "set": { "0": 98, "1": "$25" }
+      },
+      { "from": "till", "to": "till", "cargo": "order", "doc": "POS Closing Entry", "status": "Submitted" },
+      { "from": "till", "to": "acc", "road": "ta", "cargo": "order", "doc": "Sales Invoice", "set": { "2": "$5" } }
+    ]
+  },
+  {
+    "id": "tillreturn",
+    "meters": [98, "$25"],
+    "pile": true,
+    "steps": [
+      { "from": "cus", "to": "till", "road": "ct", "cargo": "goods", "doc": "POS Invoice" },
+      {
+        "from": "till",
+        "to": "cus",
+        "road": "ct",
+        "cargo": "money",
+        "doc": "POS Invoice",
+        "status": "Return",
+        "set": { "0": 99, "1": "$22.50" }
+      }
+    ]
+  },
+  {
+    "id": "tillgap",
+    "meters": ["$145", "$140"],
+    "pile": true,
+    "steps": [
+      { "from": "till", "to": "till", "cargo": "order", "doc": "POS Closing Entry", "status": "Submitted" },
+      { "from": "till", "to": "acc", "by": "acc", "road": "ta", "cargo": "order", "doc": "POS Closing Entry" },
+      { "from": "acc", "to": "own", "road": "ae", "cargo": "order", "doc": "POS Closing Entry" },
+      { "from": "own", "to": "till", "road": "ut", "cargo": "order", "doc": "POS Closing Entry", "status": "Cancelled" }
+    ]
+  }
+]

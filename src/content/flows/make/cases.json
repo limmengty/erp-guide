@@ -1,0 +1,21 @@
+[
+  {
+    "id": "order",
+    "meters": [100, 0, "$0"],
+    "pile": true,
+    "bars": [0],
+    "quiz": { "answer": 2, "step": 6 },
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Sales Order" },
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order" },
+      { "from": "off", "to": "ext", "road": "oe", "cargo": "order", "doc": "Work Order" },
+      { "from": "wh", "to": "ext", "road": "we", "cargo": "goods", "doc": "Stock Entry", "set": { "0": 60 } },
+      { "from": "ext", "to": "ext", "cargo": "goods", "doc": "Job Card" },
+      { "from": "ext", "to": "wh", "road": "we", "cargo": "goods", "doc": "Stock Entry", "set": { "1": 20 } },
+      { "from": "wh", "to": "drv", "road": "wd", "cargo": "goods", "doc": "Delivery Note", "set": { "1": 0 } },
+      { "from": "drv", "to": "cus", "road": "dc", "cargo": "goods", "doc": "Delivery Trip" },
+      { "from": "acc", "to": "cus", "road": "ca", "cargo": "order", "doc": "Sales Invoice", "set": { "2": "$440" } },
+      { "from": "cus", "to": "acc", "road": "ca", "cargo": "money", "doc": "Payment Entry", "set": { "2": "$0" } }
+    ]
+  }
+]

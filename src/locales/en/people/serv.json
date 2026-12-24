@@ -1,0 +1,42 @@
+{
+  "people": {
+    "serv": {
+      "cus": {
+        "name": "Customer",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Orders, receives goods and pays"],
+        "docs": "Customer"
+      },
+      "off": {
+        "name": "Project manager",
+        "module": "Projects",
+        "who": "Plans and follows the work",
+        "does": ["Create the project", "Give tasks to the team"],
+        "docs": "Project, Task"
+      },
+      "rep": {
+        "name": "Sales",
+        "module": "CRM, Selling",
+        "who": "Sales staff",
+        "does": ["Agree the work and the price"],
+        "docs": "Opportunity, Quotation, Sales Order"
+      },
+      "drv": {
+        "name": "Team",
+        "module": "Projects",
+        "who": "The people who do the work",
+        "does": ["Do the tasks", "Record their hours"],
+        "docs": "Task, Timesheet"
+      },
+      "acc": {
+        "name": "Accounts",
+        "module": "Accounting",
+        "who": "The accountant",
+        "does": ["Bill what was delivered", "Record payments", "Record supplier bills and pay them"],
+        "asks": ["Change an order", "Change a credit limit: owner"],
+        "docs": "Sales Invoice, Payment Entry, Purchase Invoice"
+      }
+    }
+  }
+}

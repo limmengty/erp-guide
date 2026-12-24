@@ -1,0 +1,359 @@
+/* Global on purpose: the shapes are drawn by a function, and scoped styles would not reach them. */
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 10px 16px;
+  background: var(--base);
+  border-radius: var(--round-l);
+}
+.map {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  border-radius: var(--round-l);
+  user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.map.near {
+  background: var(--g1);
+}
+.map.free {
+  touch-action: none;
+}
+.map.dragging,
+.map.dragging * {
+  cursor: grabbing !important;
+}
+
+/* Shape colours: b = wall, k = roof, c = carton, m = coin, p/q = ground, pa = paper. */
+.pt {
+  fill: var(--pt);
+}
+.pl {
+  fill: var(--pl);
+}
+.pr {
+  fill: var(--pr);
+}
+.qt {
+  fill: var(--qt);
+}
+.ql {
+  fill: var(--pl);
+}
+.qr {
+  fill: var(--pr);
+}
+.place,
+.cargo {
+  --mix: var(--pt);
+  --m: 0%;
+  --bt: color-mix(in srgb, var(--bt0), var(--mix) var(--m));
+  --bl: color-mix(in srgb, var(--bl0), var(--mix) var(--m));
+  --br: color-mix(in srgb, var(--br0), var(--mix) var(--m));
+  --kt: color-mix(in srgb, var(--kt0), var(--mix) var(--m));
+  --kl: color-mix(in srgb, var(--kl0), var(--mix) var(--m));
+  --kr: color-mix(in srgb, var(--kr0), var(--mix) var(--m));
+  --dr: color-mix(in srgb, var(--dr0), var(--mix) var(--m));
+  --gs: color-mix(in srgb, var(--gs0), var(--mix) var(--m));
+  --ct: color-mix(in srgb, var(--ct0), var(--mix) var(--m));
+  --cl: color-mix(in srgb, var(--cl0), var(--mix) var(--m));
+  --cr: color-mix(in srgb, var(--cr0), var(--mix) var(--m));
+  --tp: color-mix(in srgb, var(--tp0), var(--mix) var(--m));
+  --mt: color-mix(in srgb, var(--mt0), var(--mix) var(--m));
+  --ml: color-mix(in srgb, var(--ml0), var(--mix) var(--m));
+}
+.bt {
+  fill: var(--bt);
+}
+.bl {
+  fill: var(--bl);
+}
+.br {
+  fill: var(--br);
+}
+.kt {
+  fill: var(--kt);
+}
+.kl {
+  fill: var(--kl);
+}
+.kr {
+  fill: var(--kr);
+}
+.dr {
+  fill: var(--dr);
+}
+.gs {
+  fill: var(--gs);
+}
+.sl {
+  fill: var(--gleam);
+}
+.aw {
+  fill: var(--bt);
+}
+.sh {
+  fill: var(--sh);
+}
+.ty {
+  fill: var(--tyre);
+}
+.hb {
+  fill: var(--hub);
+}
+.ct {
+  fill: var(--ct);
+}
+.cl {
+  fill: var(--cl);
+}
+.cr {
+  fill: var(--cr);
+}
+.tp {
+  fill: var(--tp);
+}
+.mt {
+  fill: var(--mt);
+}
+.ml {
+  fill: var(--ml);
+}
+.pat,
+.pal {
+  fill: var(--white);
+}
+.par {
+  fill: var(--paper-side);
+}
+.ln {
+  fill: var(--acc0);
+}
+.place.by {
+  --bt: color-mix(in srgb, var(--acc0) 62%, var(--white));
+  --bl: color-mix(in srgb, var(--acc0) 84%, var(--white));
+  --br: var(--acc0);
+  --kt: color-mix(in srgb, var(--acc0) 48%, var(--white));
+  --kl: color-mix(in srgb, var(--acc0) 92%, var(--black));
+  --kr: color-mix(in srgb, var(--acc0) 78%, var(--black));
+  --gs: var(--gs-lit);
+  --dr: var(--dr-lit);
+}
+.place.on:not(.by) {
+  --bt: color-mix(in srgb, var(--acc0) 14%, var(--bt0));
+  --bl: color-mix(in srgb, var(--acc0) 22%, var(--bl0));
+  --br: color-mix(in srgb, var(--acc0) 32%, var(--br0));
+  --kt: color-mix(in srgb, var(--acc0) 34%, var(--bt0));
+  --kl: color-mix(in srgb, var(--acc0) 60%, var(--bl0));
+  --kr: color-mix(in srgb, var(--acc0) 72%, var(--br0));
+}
+.focused .place:not(.on, .was) {
+  --m: 58%;
+}
+.focused .place.was:not(.on) {
+  --m: 18%;
+}
+.place.out {
+  --m: 50%;
+}
+.place,
+.tag {
+  cursor: pointer;
+}
+.place polygon {
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+.place:hover {
+  filter: brightness(1.04);
+}
+.place:focus {
+  outline: none;
+}
+.place:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+  border-radius: var(--round-s);
+}
+
+.road {
+  fill: none;
+  stroke: var(--road);
+  stroke-width: 17;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.road.pointed {
+  stroke: var(--acc);
+  stroke-opacity: 0.55;
+}
+.road-dash {
+  fill: none;
+  stroke: var(--base);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 7;
+}
+.road-past {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.road-active {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.arrow {
+  fill: var(--acc);
+}
+.road-word {
+  fill: var(--faint);
+  font-size: calc(17px * var(--k));
+}
+
+.tag rect,
+.tag path {
+  fill: var(--base);
+  stroke: var(--line2);
+}
+.map text {
+  text-anchor: middle;
+}
+.map .road-word {
+  text-anchor: start;
+}
+.tag text {
+  fill: var(--ink);
+  font-size: 19px;
+  font-weight: 500;
+}
+.tag .module {
+  fill: var(--dim);
+  font-size: 15.5px;
+  font-weight: 400;
+}
+.focused .tag:not(.on) :is(rect, path),
+.tag.out :is(rect, path) {
+  stroke: var(--line);
+}
+.focused .tag:not(.on, .was) text,
+.tag.out text {
+  fill: var(--faint);
+}
+.tag.on :is(rect, path) {
+  stroke: var(--acc);
+  stroke-width: 1.75;
+}
+.tag.by :is(rect, path) {
+  fill: var(--acc);
+}
+.tag.by text {
+  fill: var(--onacc);
+}
+.tag.hinted :is(rect, path) {
+  stroke: var(--acc);
+  stroke-width: 2.5;
+}
+.number circle {
+  fill: var(--base);
+  stroke: var(--line2);
+}
+.number text {
+  fill: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.chip rect {
+  fill: var(--base);
+  stroke: var(--acc);
+}
+.chip text {
+  fill: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+}
+.cargo {
+  opacity: 0;
+  pointer-events: none;
+}
+.cargo polygon {
+  stroke: var(--edge);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .place :is(polygon, path, ellipse),
+  .tag :is(rect, path, text) {
+    transition:
+      fill 0.34s ease,
+      stroke 0.34s ease;
+  }
+  /* The receiver lights up when the cargo arrives. */
+  .stepping :is(.place, .tag).receives :is(polygon, path, ellipse, rect, text) {
+    transition-delay: var(--arrive);
+  }
+  .tag,
+  .road-word {
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+  .road {
+    transition: stroke 0.2s;
+  }
+  .fade-enter-active {
+    transition: opacity 0.24s ease-out;
+  }
+  .fade-leave-active,
+  .leave-leave-active {
+    transition: opacity 0.18s ease-out;
+  }
+  .fade-enter-from,
+  .fade-leave-to,
+  .leave-leave-to {
+    opacity: 0 !important;
+  }
+  .fade-leave-active,
+  .leave-leave-active {
+    pointer-events: none;
+  }
+  .drop-enter-active {
+    transition:
+      opacity 0.22s var(--ease),
+      transform 0.22s var(--ease);
+  }
+  .drop-enter-from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (max-width: 900px) {
+  .stage {
+    padding: 8px 12px 12px;
+  }
+}
+@media (max-width: 560px) {
+  .map {
+    flex: none;
+    height: 250px;
+  }
+  .tag:not(.on),
+  .road-word {
+    display: none;
+  }
+  .map:not(.stepping) .tag {
+    display: none;
+  }
+}

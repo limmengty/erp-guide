@@ -1,0 +1,74 @@
+[
+  {
+    "id": "newshop",
+    "meters": [32, 0],
+    "quiz": { "answer": 1, "step": 3 },
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Lead", "status": "Lead", "set": { "1": 1 } },
+      { "from": "rep", "to": "off", "by": "off", "road": "ro", "cargo": "order", "doc": "Lead", "status": "Lead" },
+      { "from": "off", "to": "off", "cargo": "order", "doc": "Customer", "status": "Converted", "set": { "0": 33, "1": 0 } },
+      { "from": "off", "to": "rep", "by": "rep", "road": "ro", "cargo": "order", "doc": "Customer" }
+    ]
+  },
+  {
+    "id": "badlead",
+    "meters": [32, 0],
+    "steps": [
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Lead", "status": "Lead", "set": { "1": 1 } },
+      { "from": "off", "to": "off", "cargo": "order", "doc": "Lead" },
+      {
+        "from": "off",
+        "to": "rep",
+        "road": "ro",
+        "cargo": "order",
+        "doc": "Lead",
+        "status": "Do Not Contact",
+        "set": { "1": 0 }
+      }
+    ]
+  },
+  {
+    "id": "walkcust",
+    "meters": [32],
+    "steps": [
+      { "from": "cus", "to": "off", "road": "co", "cargo": "order", "doc": "Customer" },
+      { "from": "off", "to": "off", "cargo": "order", "doc": "Customer", "set": { "0": 33 } },
+      { "from": "off", "to": "own", "by": "own", "road": "oa", "cargo": "order", "doc": "Customer" }
+    ]
+  },
+  {
+    "id": "ssvcust",
+    "meters": [32],
+    "steps": [
+      { "from": "rep", "to": "ssv", "road": "sr", "cargo": "order", "doc": "Lead" },
+      { "from": "ssv", "to": "ssv", "cargo": "order", "doc": "Customer", "set": { "0": 33 } },
+      { "from": "ssv", "to": "rep", "by": "rep", "road": "sr", "cargo": "order", "doc": "Customer" }
+    ]
+  },
+  {
+    "id": "changerep",
+    "meters": [7, 8],
+    "steps": [
+      { "from": "ssv", "to": "off", "road": "so", "cargo": "order", "doc": "Customer" },
+      { "from": "off", "to": "off", "cargo": "order", "doc": "Customer", "set": { "0": 6, "1": 9 } },
+      { "from": "off", "to": "rep", "by": "rep", "road": "ro", "cargo": "order", "doc": "Customer" }
+    ]
+  },
+  {
+    "id": "address",
+    "meters": [1],
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Address" },
+      { "from": "rep", "to": "rep", "cargo": "order", "doc": "Address", "set": { "0": 0 } }
+    ]
+  },
+  {
+    "id": "limit",
+    "meters": ["$1,000", "$900"],
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Customer" },
+      { "from": "rep", "to": "own", "road": "ra", "cargo": "order", "doc": "Customer" },
+      { "from": "own", "to": "own", "cargo": "order", "doc": "Customer", "set": { "0": "$2,000" } }
+    ]
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "move",
+    "meters": [40, 0, 5],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 1 },
+    "steps": [
+      {
+        "from": "wh",
+        "to": "ext",
+        "road": "we",
+        "cargo": "goods",
+        "doc": "Stock Entry",
+        "status": "Submitted",
+        "set": { "0": 20, "1": 20 }
+      },
+      { "from": "wh", "to": "ext", "road": "we", "cargo": "order", "doc": "Stock Entry" },
+      { "from": "ext", "to": "ext", "cargo": "goods", "doc": "Stock Entry", "status": "Submitted", "set": { "1": 0, "2": 25 } }
+    ]
+  },
+  {
+    "id": "damage",
+    "meters": [40],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 2 },
+    "steps": [
+      {
+        "from": "wh",
+        "to": "ssu",
+        "road": "ws",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Write-off Approval"
+      },
+      {
+        "from": "ssu",
+        "to": "ssu",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Write-off Approval",
+        "choices": [
+          [
+            {
+              "from": "ssu",
+              "to": "wh",
+              "road": "ws",
+              "cargo": "goods",
+              "doc": "Stock Entry",
+              "status": "Submitted",
+              "set": { "0": 38 }
+            }
+          ],
+          [{ "from": "ssu", "to": "wh", "road": "ws", "cargo": "order", "doc": "Stock Entry", "status": "Draft" }]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "expired",
+    "meters": [40, 0],
+    "pile": true,
+    "steps": [
+      { "from": "wh", "to": "wh", "cargo": "order", "doc": "Batch" },
+      { "from": "wh", "to": "off", "road": "ow", "cargo": "order", "doc": "Batch" },
+      { "from": "wh", "to": "wh", "cargo": "goods", "doc": "Stock Entry", "status": "Submitted", "set": { "0": 36, "1": 4 } },
+      {
+        "from": "wh",
+        "to": "ssu",
+        "road": "ws",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Write-off Approval"
+      },
+      {
+        "from": "ssu",
+        "to": "wh",
+        "road": "ws",
+        "cargo": "goods",
+        "doc": "Stock Entry",
+        "status": "Submitted",
+        "set": { "1": 0 }
+      }
+    ]
+  },
+  {
+    "id": "count",
+    "meters": [40, "–"],
+    "pile": true,
+    "quiz": { "answer": 2, "step": 3 },
+    "steps": [
+      { "from": "wh", "to": "wh", "cargo": "goods", "doc": "Stock Reconciliation", "status": "Draft", "set": { "1": 37 } },
+      {
+        "from": "wh",
+        "to": "ssu",
+        "by": "ssu",
+        "road": "ws",
+        "cargo": "order",
+        "doc": "Stock Reconciliation",
+        "status": "Draft"
+      },
+      {
+        "from": "ssu",
+        "to": "wh",
+        "road": "ws",
+        "cargo": "goods",
+        "doc": "Stock Reconciliation",
+        "status": "Submitted",
+        "set": { "0": 37 }
+      }
+    ]
+  },
+  {
+    "id": "found",
+    "meters": [40],
+    "pile": true,
+    "steps": [
+      {
+        "from": "wh",
+        "to": "ssu",
+        "road": "ws",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Stock-in Approval"
+      },
+      {
+        "from": "ssu",
+        "to": "ssu",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Stock-in Approval",
+        "choices": [
+          [
+            {
+              "from": "ssu",
+              "to": "wh",
+              "road": "ws",
+              "cargo": "goods",
+              "doc": "Stock Entry",
+              "status": "Submitted",
+              "set": { "0": 43 }
+            }
+          ],
+          [{ "from": "ssu", "to": "wh", "road": "ws", "cargo": "order", "doc": "Stock Entry", "status": "Draft" }]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "repack",
+    "meters": [10, 0],
+    "pile": true,
+    "steps": [
+      {
+        "from": "wh",
+        "to": "ssu",
+        "road": "ws",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Repack Approval"
+      },
+      {
+        "from": "ssu",
+        "to": "ssu",
+        "cargo": "order",
+        "doc": "Stock Entry",
+        "status": "Pending Repack Approval",
+        "choices": [
+          [
+            {
+              "from": "ssu",
+              "to": "wh",
+              "road": "ws",
+              "cargo": "goods",
+              "doc": "Stock Entry",
+              "status": "Submitted",
+              "set": { "0": 9, "1": 12 }
+            }
+          ],
+          [{ "from": "ssu", "to": "wh", "road": "ws", "cargo": "order", "doc": "Stock Entry", "status": "Draft" }]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "undo",
+    "meters": [20, 25],
+    "pile": true,
+    "steps": [
+      { "from": "wh", "to": "ssu", "road": "ws", "cargo": "order", "doc": "Stock Entry", "status": "Submitted" },
+      { "from": "ssu", "to": "ssu", "cargo": "goods", "doc": "Stock Entry", "status": "Cancelled", "set": { "0": 40, "1": 5 } },
+      { "from": "wh", "to": "wh", "cargo": "goods", "doc": "Stock Entry", "status": "Submitted", "set": { "0": 38, "1": 7 } }
+    ]
+  }
+]

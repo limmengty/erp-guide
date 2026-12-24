@@ -1,0 +1,266 @@
+[
+  {
+    "id": "order",
+    "meters": [40, "$0", "$500"],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 5 },
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Sales Order", "status": "Draft" },
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order", "status": "Pending Validation" },
+      { "from": "off", "to": "wh", "road": "ow", "cargo": "order", "doc": "Sales Order", "status": "Released" },
+      { "from": "wh", "to": "wh", "cargo": "goods", "doc": "Pick List", "status": "Submitted" },
+      {
+        "from": "wh",
+        "to": "drv",
+        "road": "wd",
+        "cargo": "goods",
+        "doc": "Delivery Note",
+        "status": "To Bill",
+        "set": { "0": 30 }
+      },
+      { "from": "drv", "to": "cus", "road": "dc", "cargo": "goods", "doc": "Delivery Trip", "status": "Completed" },
+      {
+        "from": "acc",
+        "to": "cus",
+        "road": "ca",
+        "cargo": "order",
+        "doc": "Sales Invoice",
+        "status": "Unpaid",
+        "set": { "1": "$132" }
+      },
+      {
+        "from": "cus",
+        "to": "acc",
+        "road": "ca",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "status": "Paid",
+        "set": { "1": "$0", "2": "$632" }
+      }
+    ]
+  },
+  {
+    "id": "quote",
+    "meters": ["–"],
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Quotation", "status": "Draft" },
+      { "from": "rep", "to": "rep", "cargo": "order", "doc": "Quotation", "status": "Open", "set": { "0": "$540" } },
+      {
+        "from": "cus",
+        "to": "rep",
+        "road": "cr",
+        "cargo": "order",
+        "doc": "Quotation",
+        "status": "Open",
+        "choices": [
+          [
+            {
+              "from": "rep",
+              "to": "off",
+              "road": "ro",
+              "cargo": "order",
+              "doc": "Sales Order",
+              "status": "Pending Validation",
+              "set": { "0": "Ordered" }
+            }
+          ],
+          [{ "from": "rep", "to": "rep", "cargo": "order", "doc": "Quotation", "status": "Lost", "set": { "0": "Lost" } }]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phone",
+    "meters": [40],
+    "pile": true,
+    "steps": [
+      { "from": "cus", "to": "off", "road": "co", "cargo": "order", "doc": "Sales Order", "status": "Draft" },
+      { "from": "off", "to": "off", "cargo": "order", "doc": "Sales Order", "status": "Pending Validation" },
+      { "from": "off", "to": "wh", "road": "ow", "cargo": "order", "doc": "Sales Order", "status": "Released" }
+    ]
+  },
+  {
+    "id": "over",
+    "meters": ["$1,000", "$1,320", 200],
+    "quiz": { "answer": 2, "step": 2 },
+    "steps": [
+      {
+        "from": "rep",
+        "to": "own",
+        "road": "ra",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Pending Credit Approval"
+      },
+      {
+        "from": "own",
+        "to": "own",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Pending Credit Approval",
+        "choices": [
+          [{ "from": "own", "to": "wh", "road": "aw", "cargo": "order", "doc": "Sales Order", "status": "Released" }],
+          [
+            { "from": "own", "to": "rep", "road": "ra", "cargo": "order", "doc": "Sales Order", "status": "Rejected" },
+            { "from": "rep", "to": "rep", "cargo": "order", "doc": "Sales Order", "status": "Draft" }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "debt",
+    "meters": ["$1,000", "$950", "$132"],
+    "steps": [
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order", "status": "Pending Validation" },
+      {
+        "from": "off",
+        "to": "own",
+        "road": "oa",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Pending Credit Approval"
+      },
+      {
+        "from": "own",
+        "to": "own",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Pending Credit Approval",
+        "choices": [
+          [{ "from": "own", "to": "wh", "road": "aw", "cargo": "order", "doc": "Sales Order", "status": "Released" }],
+          [{ "from": "own", "to": "rep", "road": "ra", "cargo": "order", "doc": "Sales Order", "status": "Rejected" }]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wrong",
+    "meters": ["Draft"],
+    "steps": [
+      {
+        "from": "rep",
+        "to": "off",
+        "road": "ro",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Pending Validation",
+        "set": { "0": "Pending Validation" }
+      },
+      {
+        "from": "off",
+        "to": "rep",
+        "road": "ro",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Rejected",
+        "set": { "0": "Rejected" }
+      },
+      { "from": "rep", "to": "rep", "cargo": "order", "doc": "Sales Order", "status": "Draft", "set": { "0": "Draft" } },
+      {
+        "from": "rep",
+        "to": "off",
+        "road": "ro",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Pending Validation",
+        "set": { "0": "Pending Validation" }
+      },
+      {
+        "from": "off",
+        "to": "wh",
+        "road": "ow",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Released",
+        "set": { "0": "Released" }
+      }
+    ]
+  },
+  {
+    "id": "cancel",
+    "meters": ["Released"],
+    "steps": [
+      { "from": "cus", "to": "off", "road": "co", "cargo": "order", "doc": "Sales Order", "status": "Released" },
+      { "from": "wh", "to": "ssu", "road": "ws", "cargo": "order", "doc": "Pick List", "status": "Submitted" },
+      { "from": "ssu", "to": "ssu", "cargo": "order", "doc": "Pick List", "status": "Cancelled" },
+      {
+        "from": "off",
+        "to": "off",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "status": "Cancelled",
+        "set": { "0": "Cancelled" }
+      }
+    ]
+  },
+  {
+    "id": "nostock",
+    "meters": [10, 0],
+    "pile": true,
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Sales Order" },
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order", "status": "Pending Validation" },
+      {
+        "from": "off",
+        "to": "sup",
+        "road": "os",
+        "cargo": "order",
+        "doc": "Purchase Order",
+        "status": "Approved",
+        "set": { "1": 50 }
+      },
+      {
+        "from": "sup",
+        "to": "wh",
+        "road": "sw",
+        "cargo": "goods",
+        "doc": "Purchase Receipt",
+        "status": "To Bill",
+        "set": { "0": 60, "1": 0 }
+      },
+      {
+        "from": "wh",
+        "to": "drv",
+        "road": "wd",
+        "cargo": "goods",
+        "doc": "Delivery Note",
+        "status": "To Bill",
+        "set": { "0": 10 }
+      }
+    ]
+  },
+  {
+    "id": "price",
+    "meters": ["$12"],
+    "steps": [
+      { "from": "own", "to": "own", "cargo": "order", "doc": "Item Price", "set": { "0": "$13" } },
+      { "from": "own", "to": "rep", "by": "rep", "road": "ra", "cargo": "order", "doc": "Sales Order" }
+    ]
+  },
+  {
+    "id": "promo",
+    "meters": ["$12"],
+    "steps": [
+      { "from": "own", "to": "own", "cargo": "order", "doc": "Pricing Rule" },
+      {
+        "from": "own",
+        "to": "rep",
+        "by": "rep",
+        "road": "ra",
+        "cargo": "order",
+        "doc": "Sales Order",
+        "set": { "0": "$11.40" }
+      }
+    ]
+  },
+  {
+    "id": "team",
+    "meters": [20, 3],
+    "steps": [
+      { "from": "ssv", "to": "ssv", "cargo": "order", "doc": "Sales Order" },
+      { "from": "ssv", "to": "rep", "road": "sr", "cargo": "order", "doc": "Sales Order" },
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order", "status": "Pending Validation" }
+    ]
+  }
+]

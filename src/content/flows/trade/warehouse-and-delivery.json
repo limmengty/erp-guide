@@ -1,0 +1,147 @@
+[
+  {
+    "id": "batch",
+    "meters": [40],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 2 },
+    "steps": [
+      {
+        "from": "wh",
+        "to": "ssu",
+        "road": "ws",
+        "cargo": "order",
+        "doc": "Pick List",
+        "status": "Pending Override Approval"
+      },
+      {
+        "from": "ssu",
+        "to": "ssu",
+        "cargo": "order",
+        "doc": "Pick List",
+        "status": "Pending Override Approval",
+        "choices": [
+          [{ "from": "ssu", "to": "wh", "road": "ws", "cargo": "order", "doc": "Pick List", "status": "Submitted" }],
+          [{ "from": "ssu", "to": "wh", "road": "ws", "cargo": "order", "doc": "Pick List", "status": "Draft" }]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trip",
+    "meters": [3],
+    "steps": [
+      { "from": "wh", "to": "drv", "road": "wd", "cargo": "goods", "doc": "Delivery Note", "status": "To Bill" },
+      { "from": "drv", "to": "drv", "cargo": "order", "doc": "Delivery Trip", "status": "Scheduled", "set": { "0": 3 } },
+      {
+        "from": "drv",
+        "to": "cus",
+        "road": "dc",
+        "cargo": "goods",
+        "doc": "Delivery Trip",
+        "status": "In Transit",
+        "set": { "0": 2 }
+      },
+      {
+        "from": "drv",
+        "to": "cus",
+        "road": "dc",
+        "cargo": "goods",
+        "doc": "Delivery Trip",
+        "status": "Completed",
+        "set": { "0": 0 }
+      }
+    ]
+  },
+  {
+    "id": "part",
+    "meters": [6, 10],
+    "pile": true,
+    "steps": [
+      {
+        "from": "wh",
+        "to": "drv",
+        "road": "wd",
+        "cargo": "goods",
+        "doc": "Delivery Note",
+        "status": "To Bill",
+        "set": { "0": 0, "1": 4 }
+      },
+      { "from": "acc", "to": "cus", "road": "ca", "cargo": "order", "doc": "Sales Invoice", "status": "Unpaid" },
+      {
+        "from": "sup",
+        "to": "wh",
+        "road": "sw",
+        "cargo": "goods",
+        "doc": "Purchase Receipt",
+        "status": "To Bill",
+        "set": { "0": 20 }
+      },
+      {
+        "from": "wh",
+        "to": "drv",
+        "road": "wd",
+        "cargo": "goods",
+        "doc": "Delivery Note",
+        "status": "To Bill",
+        "set": { "0": 16, "1": 0 }
+      }
+    ]
+  },
+  {
+    "id": "closed",
+    "meters": [30, 10],
+    "pile": true,
+    "steps": [
+      { "from": "drv", "to": "drv", "cargo": "order", "doc": "Delivery Trip", "status": "In Transit" },
+      { "from": "drv", "to": "wh", "road": "wd", "cargo": "goods", "doc": "Delivery Note" },
+      { "from": "wh", "to": "wh", "cargo": "goods", "doc": "Delivery Note", "status": "Return", "set": { "0": 40, "1": 0 } },
+      { "from": "rep", "to": "cus", "road": "cr", "cargo": "order", "doc": "Sales Order" }
+    ]
+  },
+  {
+    "id": "repdrives",
+    "meters": [0],
+    "steps": [
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order", "status": "Pending Validation" },
+      { "from": "off", "to": "wh", "road": "ow", "cargo": "order", "doc": "Sales Order", "status": "Released" },
+      {
+        "from": "wh",
+        "to": "drv",
+        "road": "wd",
+        "cargo": "goods",
+        "doc": "Delivery Note",
+        "status": "To Bill",
+        "set": { "0": 10 }
+      },
+      {
+        "from": "drv",
+        "to": "cus",
+        "road": "dc",
+        "cargo": "goods",
+        "doc": "Delivery Trip",
+        "status": "Completed",
+        "set": { "0": 0 }
+      }
+    ]
+  },
+  {
+    "id": "return",
+    "meters": [0, "$132"],
+    "pile": true,
+    "quiz": { "answer": 2, "step": 4 },
+    "steps": [
+      { "from": "cus", "to": "drv", "road": "dc", "cargo": "goods", "doc": "Delivery Note" },
+      { "from": "drv", "to": "wh", "by": "wh", "road": "wd", "cargo": "goods", "doc": "Delivery Note" },
+      { "from": "wh", "to": "wh", "cargo": "goods", "doc": "Delivery Note", "status": "Return", "set": { "0": 2 } },
+      {
+        "from": "acc",
+        "to": "cus",
+        "road": "ca",
+        "cargo": "order",
+        "doc": "Sales Invoice",
+        "status": "Return",
+        "set": { "1": "$105.60" }
+      }
+    ]
+  }
+]

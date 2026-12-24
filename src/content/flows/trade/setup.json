@@ -1,0 +1,50 @@
+[
+  {
+    "id": "newuser",
+    "meters": [12],
+    "steps": [
+      { "from": "own", "to": "adm", "road": "ao", "cargo": "order", "doc": "User" },
+      { "from": "adm", "to": "adm", "cargo": "order", "doc": "User", "set": { "0": 13 } },
+      { "from": "adm", "to": "adm", "cargo": "order", "doc": "User Permission" },
+      { "from": "adm", "to": "rep", "road": "ap", "cargo": "order", "doc": "User" }
+    ]
+  },
+  {
+    "id": "leaves",
+    "meters": [12],
+    "steps": [
+      { "from": "own", "to": "adm", "road": "ao", "cargo": "order", "doc": "User" },
+      { "from": "adm", "to": "adm", "cargo": "order", "doc": "User", "set": { "0": 11 } },
+      { "from": "adm", "to": "off", "by": "off", "road": "af", "cargo": "order", "doc": "Customer" }
+    ]
+  },
+  {
+    "id": "newitem",
+    "meters": [120],
+    "steps": [
+      { "from": "off", "to": "adm", "road": "af", "cargo": "order", "doc": "Item" },
+      { "from": "adm", "to": "adm", "cargo": "order", "doc": "Item", "set": { "0": 121 } },
+      { "from": "adm", "to": "own", "by": "own", "road": "ao", "cargo": "order", "doc": "Item Price" },
+      { "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order", "status": "Draft" }
+    ]
+  },
+  {
+    "id": "truck",
+    "meters": [2],
+    "steps": [
+      { "from": "own", "to": "adm", "road": "ao", "cargo": "order", "doc": "Driver" },
+      { "from": "adm", "to": "adm", "cargo": "order", "doc": "Vehicle" },
+      { "from": "adm", "to": "drv", "road": "ad", "cargo": "order", "doc": "Driver", "set": { "0": 3 } }
+    ]
+  },
+  {
+    "id": "branch",
+    "meters": [2],
+    "steps": [
+      { "from": "own", "to": "adm", "road": "ao", "cargo": "order", "doc": "Warehouse" },
+      { "from": "adm", "to": "adm", "cargo": "order", "doc": "Warehouse", "set": { "0": 3 } },
+      { "from": "adm", "to": "wh", "road": "ak", "cargo": "order", "doc": "User Permission" },
+      { "from": "wh", "to": "ext", "road": "we", "cargo": "goods", "doc": "Stock Entry", "status": "Submitted" }
+    ]
+  }
+]

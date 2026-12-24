@@ -1,0 +1,72 @@
+{
+  "ui": {
+    "view": { "label": "View", "case": "Cases", "person": "People", "rights": "Rights" },
+    "companyType": "Company type",
+    "company": {
+      "trade": { "name": "Trading company", "about": "Buy, store and deliver" },
+      "shop": { "name": "Shop", "about": "Sell at the counter" },
+      "make": { "name": "Factory", "about": "Make and sell goods" },
+      "serv": { "name": "Services", "about": "Sell time and skills" }
+    },
+    "case": "Case",
+    "findCase": "Find a case",
+    "noCase": "No case found.",
+    "findPerson": "Find a person or a job",
+    "noPerson": "No person found.",
+    "fullStop": ".",
+    "sidebar": { "show": "Show the list", "hide": "Hide the list" },
+    "casesCount": "{n} case | {n} cases",
+    "settings": "Settings",
+    "theme": { "label": "Theme", "dark": "Dark", "light": "Light", "auto": "Same as device" },
+    "language": "Language",
+    "lock": "Lock the guide",
+    "map": {
+      "label": "Map of the company",
+      "zoom": "Zoom", "zoomIn": "Zoom in", "zoomOut": "Zoom out", "fit": "Fit",
+      "whole": "Whole map", "step": "Back to step",
+      "playingPlace": "Playing the steps of this place. Click another place to compare.",
+      "placeLines": "Lines show who this place works with.",
+      "done": "Strong grey line: already done",
+      "hint": "Click a place to see its part. Scroll to zoom, drag to move.",
+      "hintTouch": "Tap a place to see its part. Pinch to zoom, drag to move."
+    },
+    "cargo": { "order": "Document", "goods": "Goods", "money": "Money", "work": "Work" },
+    "road": { "orders": "Orders", "goods": "Goods", "money": "Money", "work": "Work" },
+    "outside": "Outside",
+    "play": "Play all", "pause": "Pause", "again": "Show again", "playPlace": "Play again",
+    "start": "Start", "next": "Next", "back": "Back", "finish": "Finish", "close": "Close",
+    "finished": "Finished",
+    "stepOf": "Step {step} of {total}",
+    "steps": "{n} step | {n} steps",
+    "doesStep": "Does this step",
+    "records": "Records it in the ERP",
+    "otherSide": "Other side of this step",
+    "document": "Document", "status": "Status", "ending": "Ending",
+    "how": "How to do it in the ERP",
+    "changed": "What changed", "noChange": "no change",
+    "nextCase": "Next case",
+    "quiz": { "title": "Quick check", "right": "Right. Step {step} shows it.", "wrong": "Not quite. Step {step} shows it.", "show": "Show me step {step}" },
+    "try": { "label": "Try it: cartons in the order", "over": "{amount}, over the $1,000 limit. It goes to the owner.", "inside": "{amount}, inside the $1,000 limit. It goes to the back office." },
+    "place": {
+      "inside": "Job in the company", "outside": "Outside the company",
+      "part": "Their part in “{name}”", "noPart": "No step in this case.",
+      "does": "What they do", "asks": "Who to ask for the rest", "docs": "Documents in the ERP",
+      "also": "Also part of {n} other case | Also part of {n} other cases",
+      "cases": "{n} case with this person | {n} cases with this person",
+      "doesSteps": "Does {done} of {total} steps", "takesPart": "Takes part",
+      "start": "See first case", "next": "Next person"
+    },
+    "rights": {
+      "title": "Who may do what", "hint": "Click a document to see its cases.",
+      "table": "What each person may do", "source": "Read from the test site on 24 December 2026.",
+      "approvals": "Who can press each approval button",
+      "approvalsNote": "Nobody can approve their own request. The owner’s account here also has the stock supervisor’s job.",
+      "usedBy": "{n} case uses it | {n} cases use it",
+      "sees": "Which records they see",
+      "note": "Approval rules come first. “Full” on a purchase order still needs the owner above $1,000.",
+      "document": "Document", "button": "Button", "who": "Who", "case": "Case",
+      "level": { "full": "Full", "submit": "Submit", "submitOwn": "Submit, own", "make": "Make", "change": "Change", "see": "See", "none": "–" },
+      "about": { "full": "Make, submit and cancel", "submit": "Make and submit", "make": "Make and change", "change": "Change, not make new", "see": "Read only" }
+    }
+  }
+}

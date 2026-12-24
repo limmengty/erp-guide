@@ -1,0 +1,27 @@
+[
+  {
+    "id": "shift",
+    "meters": [100, "$0", "$0"],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 4 },
+    "steps": [
+      { "from": "drv", "to": "drv", "cargo": "order", "doc": "POS Opening Entry", "set": { "1": "$20" } },
+      { "from": "drv", "to": "cus", "road": "dc", "cargo": "goods", "doc": "POS Invoice", "set": { "0": 98, "1": "$25" } },
+      { "from": "drv", "to": "drv", "cargo": "order", "doc": "POS Closing Entry" },
+      { "from": "drv", "to": "acc", "road": "da", "cargo": "order", "doc": "Sales Invoice", "set": { "2": "$5" } }
+    ]
+  },
+  {
+    "id": "buy",
+    "meters": [20, "$0", "$300"],
+    "pile": true,
+    "quiz": { "answer": 1, "step": 3 },
+    "steps": [
+      { "from": "wh", "to": "off", "road": "ow", "cargo": "order", "doc": "Material Request" },
+      { "from": "off", "to": "sup", "road": "os", "cargo": "order", "doc": "Purchase Order" },
+      { "from": "sup", "to": "wh", "road": "sw", "cargo": "goods", "doc": "Purchase Receipt", "set": { "0": 120 } },
+      { "from": "sup", "to": "acc", "road": "as", "cargo": "order", "doc": "Purchase Invoice", "set": { "1": "$110" } },
+      { "from": "acc", "to": "sup", "road": "as", "cargo": "money", "doc": "Payment Entry", "set": { "1": "$0", "2": "$190" } }
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "late",
+    "meters": ["$132", "$500"],
+    "steps": [
+      {
+        "from": "cus",
+        "to": "acc",
+        "road": "ca",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "status": "Partly Paid",
+        "set": { "0": "$52", "1": "$580" }
+      },
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Sales Invoice", "status": "Overdue" },
+      { "from": "rep", "to": "cus", "road": "cr", "cargo": "order", "doc": "Sales Invoice", "status": "Overdue" },
+      {
+        "from": "cus",
+        "to": "acc",
+        "road": "ca",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "status": "Paid",
+        "set": { "0": "$0", "1": "$632" }
+      }
+    ]
+  },
+  {
+    "id": "riel",
+    "meters": ["$100", "4,100 ៛"],
+    "steps": [
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Currency Exchange" },
+      {
+        "from": "cus",
+        "to": "acc",
+        "road": "ca",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "status": "Paid",
+        "set": { "0": "$0" }
+      }
+    ]
+  },
+  {
+    "id": "advance",
+    "meters": ["$0", "$500"],
+    "steps": [
+      {
+        "from": "cus",
+        "to": "acc",
+        "road": "ca",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "status": "Submitted",
+        "set": { "0": "$132", "1": "$632" }
+      },
+      {
+        "from": "acc",
+        "to": "cus",
+        "road": "ca",
+        "cargo": "order",
+        "doc": "Sales Invoice",
+        "status": "Paid",
+        "set": { "0": "$0" }
+      }
+    ]
+  },
+  {
+    "id": "wrongbill",
+    "meters": ["$132"],
+    "steps": [
+      { "from": "cus", "to": "acc", "road": "ca", "cargo": "order", "doc": "Sales Invoice", "status": "Unpaid" },
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Sales Invoice", "status": "Cancelled", "set": { "0": "$0" } },
+      {
+        "from": "acc",
+        "to": "cus",
+        "road": "ca",
+        "cargo": "order",
+        "doc": "Sales Invoice",
+        "status": "Unpaid",
+        "set": { "0": "$126" }
+      }
+    ]
+  },
+  {
+    "id": "expense",
+    "meters": ["$800"],
+    "steps": [
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Journal Entry", "status": "Submitted", "set": { "0": "$500" } },
+      { "from": "acc", "to": "own", "by": "own", "road": "ae", "cargo": "order", "doc": "Journal Entry" }
+    ]
+  },
+  {
+    "id": "bank",
+    "meters": [4],
+    "steps": [
+      { "from": "acc", "to": "acc", "cargo": "money", "doc": "Payment Entry" },
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Bank Clearance", "set": { "0": 0 } }
+    ]
+  },
+  {
+    "id": "month",
+    "meters": [2, "Open"],
+    "steps": [
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Sales Invoice", "set": { "0": 0 } },
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Journal Entry" },
+      { "from": "acc", "to": "own", "by": "own", "road": "ae", "cargo": "order", "doc": "Profit and Loss" },
+      { "from": "acc", "to": "acc", "cargo": "order", "doc": "Accounting Period", "set": { "1": "Closed" } }
+    ]
+  }
+]

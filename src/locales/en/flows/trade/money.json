@@ -1,0 +1,178 @@
+{
+  "flow": {
+    "trade": {
+      "late": {
+        "name": "Part payment",
+        "title": "A shop pays only a part",
+        "intro": "The bill stays open until all of it is paid. The rep can see what is late.",
+        "meters": ["Customer owes", "Cash"],
+        "steps": [
+          {
+            "label": "Record $80",
+            "title": "The shop pays $80",
+            "lead": "The bill stays open for the rest.",
+            "how": "Sales Invoice: Create, then Payment. Enter $80. Submit."
+          },
+          {
+            "label": "See what is late",
+            "title": "The rest becomes overdue",
+            "lead": "The due date has passed.",
+            "how": "Open the Accounts Receivable report."
+          },
+          {
+            "label": "Remind the shop",
+            "title": "The rep reminds the shop",
+            "lead": "The rep sees the unpaid bill, but not the payments.",
+            "how": "Open the shop’s unpaid invoices."
+          },
+          {
+            "label": "Record the rest",
+            "title": "The shop pays the rest",
+            "lead": "Now the shop can order again.",
+            "how": "Make the second payment. Submit."
+          }
+        ]
+      },
+      "riel": {
+        "name": "Payment in riel",
+        "title": "A shop pays in riel",
+        "intro": "The books are in dollars. Riel is changed at the day’s rate.",
+        "meters": ["Customer owes", "Rate for $1"],
+        "steps": [
+          {
+            "label": "Set the day’s rate",
+            "title": "The accountant sets the rate",
+            "lead": "Once a day, before the first payment.",
+            "how": "Currency Exchange: Add today’s rate. Save."
+          },
+          {
+            "label": "Record the riel",
+            "title": "The shop pays 410,000 riel",
+            "lead": "At this rate that is $100.",
+            "how": "Make the payment and choose the riel cash account. Submit.",
+            "note": "A small rate difference is booked by itself."
+          }
+        ]
+      },
+      "advance": {
+        "name": "Payment before delivery",
+        "title": "A shop pays before delivery",
+        "intro": "We already have the money, but the shop has no goods yet.",
+        "meters": ["Paid before delivery", "Cash"],
+        "steps": [
+          {
+            "label": "Record the payment",
+            "title": "The shop pays $132 first",
+            "lead": "The payment is linked to the order.",
+            "how": "Payment Entry: Get Outstanding Orders. Submit."
+          },
+          {
+            "label": "Bill with that payment",
+            "title": "The bill uses that payment",
+            "lead": "After delivery. The shop pays nothing more.",
+            "how": "Sales Invoice: Get Advances Received. Submit."
+          }
+        ]
+      },
+      "wrongbill": {
+        "name": "Wrong bill",
+        "title": "A bill is wrong",
+        "intro": "A submitted bill cannot be changed. The accountant cancels it and makes a new one.",
+        "meters": ["Customer owes"],
+        "steps": [
+          {
+            "label": "Hear the mistake",
+            "title": "The shop finds a mistake",
+            "lead": "The price of one line is wrong.",
+            "how": "Open the invoice."
+          },
+          {
+            "label": "Cancel the bill",
+            "title": "The accountant cancels the bill",
+            "lead": "The old number stays in the history.",
+            "how": "Click Cancel."
+          },
+          {
+            "label": "Send the right bill",
+            "title": "The shop gets the right bill",
+            "lead": "The new bill points to the old one.",
+            "how": "Click Amend, correct it, Submit."
+          }
+        ]
+      },
+      "expense": {
+        "name": "Rent and electricity",
+        "title": "Paying rent or electricity",
+        "intro": "No goods and no order. Only the accountant works here.",
+        "meters": ["Cash"],
+        "steps": [
+          {
+            "label": "Book the rent",
+            "title": "The accountant books the rent",
+            "lead": "One side is the cost, the other is cash.",
+            "how": "Journal Entries: Add both accounts. Submit."
+          },
+          {
+            "label": "Read the costs",
+            "title": "The owner can see it",
+            "lead": "The owner reads, but books nothing.",
+            "how": "Open the General Ledger report."
+          }
+        ]
+      },
+      "bank": {
+        "name": "Bank check",
+        "title": "Checking the bank",
+        "intro": "Our books and the bank must show the same amount.",
+        "meters": ["Not checked yet"],
+        "steps": [
+          {
+            "label": "Open the bank list",
+            "title": "The accountant opens the bank list",
+            "lead": "Every line should be in our books.",
+            "how": "Compare the bank statement with the payments."
+          },
+          {
+            "label": "Mark what matches",
+            "title": "The accountant marks what matches",
+            "lead": "What is left needs a question.",
+            "how": "Bank Clearance: Get Payment Entries, fill in the date, Update."
+          }
+        ]
+      },
+      "month": {
+        "name": "Month end",
+        "title": "Closing the month",
+        "intro": "After closing, nobody should change the old numbers.",
+        "meters": ["Bills to finish", "Month"],
+        "steps": [
+          {
+            "label": "Find missing bills",
+            "title": "The accountant looks for missing bills",
+            "lead": "Delivered, but not billed yet?",
+            "how": "Delivery Notes: filter by To Bill."
+          },
+          {
+            "label": "Update the riel balance",
+            "title": "The accountant checks riel and dollars",
+            "lead": "The riel balance gets the new rate.",
+            "how": "Exchange Rate Revaluation: Get Entries. Submit."
+          },
+          {
+            "label": "Read the result",
+            "title": "The owner reads the result",
+            "lead": "What did we earn this month?",
+            "how": "Open Profit and Loss, and Accounts Receivable."
+          },
+          {
+            "label": "Close the month",
+            "title": "The accountant closes the month",
+            "lead": "Old documents can no longer be changed.",
+            "how": "Accounting Periods: Add the month and close the documents.",
+            "note": "Not used at the company yet. It is a recommendation."
+          }
+        ]
+      }
+    }
+  }
+}

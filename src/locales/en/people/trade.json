@@ -1,0 +1,154 @@
+{
+  "people": {
+    "trade": {
+      "adm": {
+        "name": "System admin",
+        "short": "Admin",
+        "tag": "Users, products, access",
+        "module": "Users, Items",
+        "who": "Sees all documents except bills and payments",
+        "does": ["Add users and decide what they see", "Add products, warehouses, trucks and drivers"],
+        "asks": ["Set a price", "Sell, buy or bill: the person with that job"],
+        "docs": "User, User Permission, Item, Warehouse, Driver"
+      },
+      "ssv": {
+        "name": "Sales supervisor",
+        "short": "Sales supervisor",
+        "tag": "Every shop, no release",
+        "module": "Selling, Reports",
+        "who": "Sees every shop, order and bill",
+        "does": ["Add customers", "Choose which rep serves a shop", "Follow the team’s orders and reports"],
+        "asks": ["Release an order", "Change a price"],
+        "docs": "Customer, Quotation, Sales Order, Sales Analytics"
+      },
+      "own": {
+        "name": "Owner",
+        "short": "Owner",
+        "tag": "Everything, approves",
+        "module": "Approvals, Prices",
+        "who": "Sees everything in the company",
+        "does": [
+          "Approve orders over the credit limit",
+          "Approve purchases over $1,000",
+          "Set prices, discounts and suppliers",
+          "Read the money reports"
+        ],
+        "asks": ["Their own request: someone else must approve it", "Bill or record a payment"],
+        "docs": "Sales Order, Purchase Order, Item Price, Supplier"
+      },
+      "off": {
+        "name": "Back office",
+        "short": "Office",
+        "tag": "Every order and purchase",
+        "module": "Selling, Buying",
+        "who": "Sees every order and purchase",
+        "does": ["Turn a lead into a customer", "Check, release, reject and cancel orders", "Buy goods up to $1,000"],
+        "asks": ["Buy for more than $1,000", "Sell over the credit limit", "Bill a customer"],
+        "docs": "Customer, Sales Order, Purchase Order"
+      },
+      "rep": {
+        "name": "Sales rep",
+        "short": "Rep",
+        "tag": "Own shops only",
+        "module": "CRM, Selling",
+        "who": "Sees only the shops in their own name",
+        "does": ["Add a lead for a new shop", "Give a price and send orders for checking", "See what their shops owe"],
+        "asks": [
+          "Add a customer",
+          "Release an order",
+          "Sell over the credit limit"
+        ],
+        "docs": "Lead, Quotation, Sales Order"
+      },
+      "ssu": {
+        "name": "Stock supervisor",
+        "short": "Stock supervisor",
+        "tag": "Own branch, approves",
+        "module": "Stock approvals",
+        "who": "Sees the warehouses of their branch",
+        "does": ["Approve write-offs and batch changes", "Confirm stock counts", "Cancel wrong stock documents"],
+        "asks": ["Approve their own request (or another supervisor)"],
+        "docs": "Stock Entry, Pick List, Stock Reconciliation"
+      },
+      "wh": {
+        "name": "Stock keeper",
+        "short": "Keeper",
+        "tag": "Own branch only",
+        "module": "Stock",
+        "who": "Sees only their own branch",
+        "does": [
+          "Receive goods with batch and expiry date",
+          "Pick and hand over orders",
+          "Move and count stock",
+          "Ask for more goods"
+        ],
+        "asks": [
+          "Remove, add or repack stock",
+          "Use another batch",
+          "Confirm a count"
+        ],
+        "docs": "Purchase Receipt, Pick List, Delivery Note, Stock Entry"
+      },
+      "drv": {
+        "name": "Driver",
+        "short": "Driver",
+        "tag": "Own trips only",
+        "module": "Stock",
+        "who": "Sees only their own trips",
+        "does": ["Make a trip with several stops", "Mark each shop as visited"],
+        "asks": ["Correct a delivery", "See an order"],
+        "docs": "Delivery Trip"
+      },
+      "cus": {
+        "name": "Customer",
+        "tag": "Outside the company",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Orders, receives goods and pays"],
+        "docs": "Customer"
+      },
+      "sup": {
+        "name": "Supplier",
+        "tag": "Outside the company",
+        "module": "Outside",
+        "who": "Outside the company",
+        "does": ["Sends goods and a bill"],
+        "docs": "Supplier"
+      },
+      "ext": {
+        "name": "Other branch",
+        "short": "Other branch",
+        "module": "Stock",
+        "who": "The stock keeper of the other branch",
+        "does": ["Receive transferred goods"],
+        "asks": ["See another branch’s documents: ask for a share"],
+        "docs": "Stock Entry"
+      },
+      "till": {
+        "name": "Cashier",
+        "short": "Cashier",
+        "tag": "Own sales and shifts",
+        "module": "Point of Sale",
+        "who": "Sees only their own sales and shifts",
+        "does": ["Open and close the shift", "Sell and take payment", "Take returns"],
+        "asks": ["Undo a closing", "Change a price"],
+        "docs": "POS Opening Entry, POS Invoice, POS Closing Entry"
+      },
+      "acc": {
+        "name": "Accountant",
+        "short": "Accountant",
+        "tag": "Bills, payments, reports",
+        "module": "Accounting",
+        "who": "Sees every bill, payment, order and delivery",
+        "does": [
+          "Bill what was delivered",
+          "Record payments in dollars and riel",
+          "Record supplier bills and pay them",
+          "Check the bank and close the month"
+        ],
+        "asks": ["Change an order", "Change a credit limit"],
+        "docs": "Sales Invoice, Payment Entry, Purchase Invoice, Journal Entry"
+      }
+    }
+  }
+}

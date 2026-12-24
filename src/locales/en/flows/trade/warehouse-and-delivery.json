@@ -1,0 +1,213 @@
+{
+  "flow": {
+    "trade": {
+      "batch": {
+        "name": "Another batch",
+        "title": "The keeper needs another batch",
+        "intro": "The system proposes the batch that expires first. Another choice needs a second person.",
+        "meters": ["Cartons in stock"],
+        "question": "When may the keeper take another batch?",
+        "answers": ["At any time", "After the supervisor approves", "Never"],
+        "steps": [
+          {
+            "label": "Ask for another batch",
+            "title": "The keeper asks for another batch",
+            "lead": "The first batch is blocked behind other goods.",
+            "how": "Pick the batch by hand, then Request Override."
+          },
+          {
+            "label": "Check the reason",
+            "title": "The supervisor checks the reason",
+            "lead": "Will the older batch still be sold in time?",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Allow the batch",
+                    "title": "The keeper may use it",
+                    "lead": "The pick list is ready for delivery.",
+                    "how": "Click Approve Override."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Send it back",
+                    "title": "It goes back to the keeper",
+                    "lead": "The keeper takes the first batch.",
+                    "how": "Click Reject."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "trip": {
+        "name": "One truck, many shops",
+        "intro": "One trip is one truck, one driver and several stops.",
+        "meters": ["Stops left"],
+        "steps": [
+          {
+            "label": "Hand over three orders",
+            "title": "The keeper hands over three orders",
+            "lead": "Each shop has its own delivery note.",
+            "how": "Submit each delivery note."
+          },
+          {
+            "label": "Plan the trip",
+            "title": "The driver plans the trip",
+            "lead": "Truck, driver and the three stops.",
+            "how": "Delivery Trips: Add. Get stops from, then Delivery Note. Submit."
+          },
+          {
+            "label": "Mark the first shop",
+            "title": "The driver reaches the first shop",
+            "lead": "The trip is now on the road.",
+            "how": "Tick Visited, then Update."
+          },
+          {
+            "label": "Mark the last shop",
+            "title": "The driver finishes the last stop",
+            "lead": "The accountant can bill all three.",
+            "how": "Tick Visited on the last stop, then Update."
+          }
+        ]
+      },
+      "part": {
+        "name": "Delivery in two parts",
+        "title": "An order goes out in two parts",
+        "intro": "The order stays open until everything has left.",
+        "meters": ["Cartons in stock", "Still to deliver"],
+        "steps": [
+          {
+            "label": "Send the first 6",
+            "title": "The first 6 cartons leave",
+            "lead": "The rest is not in stock yet.",
+            "how": "Lower the quantity on the note, then Submit."
+          },
+          {
+            "label": "Bill the first 6",
+            "title": "The accountant bills 6 cartons",
+            "lead": "Only what was delivered.",
+            "how": "Delivery Note: Create, then Sales Invoice. Submit."
+          },
+          {
+            "label": "Receive new goods",
+            "title": "New goods arrive",
+            "lead": "The same order is still waiting.",
+            "how": "Make the receipt from the purchase order. Submit."
+          },
+          {
+            "label": "Send the last 4",
+            "title": "The last 4 cartons leave",
+            "lead": "The order is now fully delivered.",
+            "how": "Sales Order: make the second note. Submit."
+          }
+        ]
+      },
+      "closed": {
+        "name": "Shop closed or refuses goods",
+        "title": "The shop is closed or refuses the goods",
+        "intro": "The goods left on paper, but the shop has none. The keeper puts that right.",
+        "meters": ["Cartons in stock", "On the truck"],
+        "steps": [
+          {
+            "label": "Leave the stop open",
+            "title": "The driver cannot deliver",
+            "lead": "The stop is not marked as visited.",
+            "how": "Leave Visited empty. Write a comment: shop, item, reason."
+          },
+          {
+            "label": "Bring the goods back",
+            "title": "The driver brings the goods back",
+            "lead": "The keeper counts them.",
+            "how": "Give the goods and the paper to the keeper."
+          },
+          {
+            "label": "Book the return",
+            "title": "The keeper books the return",
+            "lead": "Good goods go back on the shelf.",
+            "how": "Delivery Note: Create, then Sales Return. Submit."
+          },
+          {
+            "label": "Agree a new day",
+            "title": "The rep calls the shop",
+            "lead": "A new day is agreed.",
+            "how": "Tell the office and the keeper the new date."
+          }
+        ]
+      },
+      "repdrives": {
+        "name": "Rep who also drives",
+        "title": "A rep delivers the order",
+        "intro": "One person can have two jobs. This rep is also a driver, and sees only their own trips.",
+        "meters": ["Cartons on the rep’s truck"],
+        "steps": [
+          {
+            "label": "Send it for checking",
+            "title": "The rep sends the order",
+            "lead": "The order waits for the back office.",
+            "how": "Click Submit for Validation."
+          },
+          {
+            "label": "Release the order",
+            "title": "The office releases it",
+            "lead": "The goods are promised, but still on the shelf.",
+            "how": "Click Release."
+          },
+          {
+            "label": "Load the rep’s truck",
+            "title": "The keeper loads the rep’s truck",
+            "lead": "Same papers as for any driver.",
+            "how": "Submit the delivery note."
+          },
+          {
+            "label": "Deliver to the shop",
+            "title": "The rep delivers",
+            "lead": "The rep works here as the driver.",
+            "how": "Make the trip with your own driver name, then tick Visited."
+          }
+        ]
+      },
+      "return": {
+        "name": "Return from a shop",
+        "title": "A shop sends goods back",
+        "intro": "Goods and money come back in two separate steps, by two people.",
+        "meters": ["Not for sale", "Customer owes"],
+        "question": "Who lowers what the shop owes?",
+        "answers": ["The driver", "The keeper", "The accountant"],
+        "steps": [
+          {
+            "label": "Take back 2 cartons",
+            "title": "The shop gives back 2 cartons",
+            "lead": "The driver brings them to the warehouse.",
+            "how": "Note the shop, the item and the reason."
+          },
+          {
+            "label": "Check the goods",
+            "title": "The keeper checks them",
+            "lead": "Damaged or expired goods are not sold again.",
+            "how": "Compare them with the delivery note."
+          },
+          {
+            "label": "Book the return",
+            "title": "The keeper books the return",
+            "lead": "They go to the Rejected-Expired warehouse.",
+            "how": "Delivery Note: Create, then Sales Return. Submit."
+          },
+          {
+            "label": "Make a credit note",
+            "title": "The accountant makes a credit note",
+            "lead": "A bill with a minus. The shop owes less.",
+            "how": "Sales Invoice: Create, then Return / Credit Note. Submit."
+          }
+        ]
+      }
+    }
+  }
+}

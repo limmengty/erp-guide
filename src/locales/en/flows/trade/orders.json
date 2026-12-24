@@ -1,0 +1,420 @@
+{
+  "flow": {
+    "trade": {
+      "order": {
+        "name": "Normal order",
+        "title": "A shop orders goods",
+        "intro": "The normal path. Watch when stock changes and when money changes: they are different moments.",
+        "meters": ["Cartons in stock", "Customer owes", "Cash"],
+        "question": "When does stock go down?",
+        "answers": ["When the order is released", "When the goods leave", "When the bill is made"],
+        "steps": [
+          {
+            "label": "Write the order",
+            "title": "A shop asks for 10 cartons",
+            "lead": "The rep checks stock and what the shop owes.",
+            "how": "Sales Orders: Add. Choose the shop, items and date."
+          },
+          {
+            "label": "Send it for checking",
+            "title": "The rep sends the order",
+            "lead": "The order waits for the back office.",
+            "how": "Click Submit for Validation."
+          },
+          {
+            "label": "Release the order",
+            "title": "The office releases it",
+            "lead": "The goods are promised, but still on the shelf.",
+            "how": "Click Release."
+          },
+          {
+            "label": "Pick the goods",
+            "title": "The keeper picks the goods",
+            "lead": "The batch that expires first.",
+            "how": "Sales Order: Create, then Pick List. Submit."
+          },
+          {
+            "label": "Hand over the goods",
+            "title": "The goods leave",
+            "lead": "Stock goes down now, not when the order was made.",
+            "how": "Pick List: Create, then Delivery Note. Submit."
+          },
+          {
+            "label": "Deliver to the shop",
+            "title": "The driver delivers",
+            "lead": "One trip, many stops. Each shop is marked.",
+            "how": "Tick Visited at the stop, then Update."
+          },
+          {
+            "label": "Send the bill",
+            "title": "The accountant bills the shop",
+            "lead": "Now the shop owes money.",
+            "how": "Delivery Note: Create, then Sales Invoice. Submit.",
+            "more": "The bill is for what was delivered, not what was ordered. $120 plus 10% VAT."
+          },
+          {
+            "label": "Record the payment",
+            "title": "The customer pays",
+            "lead": "The debt is cleared and cash goes up.",
+            "how": "Sales Invoice: Create, then Payment. Submit."
+          }
+        ]
+      },
+      "quote": {
+        "name": "Price offer first",
+        "title": "A shop wants a price first",
+        "intro": "A quotation is a price offer. It changes no stock and no money.",
+        "meters": ["Offer"],
+        "steps": [
+          {
+            "label": "Note what the shop wants",
+            "title": "The shop asks for a price",
+            "lead": "Two shops may have different prices.",
+            "how": "Quotations: Add. Choose the shop and items."
+          },
+          {
+            "label": "Send the offer",
+            "title": "The rep makes the offer",
+            "lead": "It has an end date.",
+            "how": "Set Valid Till, then Submit. Print or send it."
+          },
+          {
+            "label": "Hear the answer",
+            "title": "The shop decides",
+            "lead": "Two endings are possible.",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Yes",
+                "steps": [
+                  {
+                    "label": "Turn it into an order",
+                    "title": "The offer becomes an order",
+                    "lead": "Nothing is typed twice.",
+                    "how": "Quotation: Create, then Sales Order. Submit for Validation."
+                  }
+                ]
+              },
+              {
+                "name": "No",
+                "steps": [
+                  {
+                    "label": "Record why not",
+                    "title": "The rep records why",
+                    "lead": "The reasons show what to improve.",
+                    "how": "Quotation: Set as Lost. Choose the reason."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "phone": {
+        "name": "Order by phone",
+        "title": "A shop phones the office",
+        "intro": "The rep is not needed. The back office takes the order itself.",
+        "meters": ["Cartons in stock"],
+        "steps": [
+          {
+            "label": "Take the order",
+            "title": "The shop calls",
+            "lead": "The office notes how the shop ordered: phone, visit or chat.",
+            "how": "Sales Orders: Add. Fill in the order source."
+          },
+          {
+            "label": "Send it for checking",
+            "title": "The office sends it for checking",
+            "lead": "The same rule as for a rep’s order.",
+            "how": "Click Submit for Validation."
+          },
+          {
+            "label": "Release the order",
+            "title": "The office releases it",
+            "lead": "The goods are promised, but still on the shelf.",
+            "how": "Click Release.",
+            "note": "Today one person can enter and release the same order."
+          }
+        ]
+      },
+      "over": {
+        "name": "Order over the credit limit",
+        "title": "An order is over the credit limit",
+        "intro": "The normal path stops here. Only the owner can decide, and there are two endings.",
+        "meters": ["Credit limit", "This order", "Cartons in stock"],
+        "question": "Who can release this order?",
+        "answers": ["Sales rep", "Back office", "The owner"],
+        "steps": [
+          {
+            "label": "Send it to the owner",
+            "title": "The order goes to the owner",
+            "lead": "Too big for the limit, so it skips the office.",
+            "how": "The rep clicks Submit for Validation as usual."
+          },
+          {
+            "label": "Decide yes or no",
+            "title": "The owner decides",
+            "lead": "Can this shop pay?",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Release the order",
+                    "title": "The warehouse can start",
+                    "lead": "Released. From here it is a normal order.",
+                    "how": "Click Approve and Release."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Send it back",
+                    "title": "It goes back to the rep",
+                    "lead": "The owner writes why.",
+                    "how": "Click Reject."
+                  },
+                  {
+                    "label": "Make it smaller",
+                    "title": "The rep makes it smaller",
+                    "lead": "Then the rep sends it again.",
+                    "how": "Click Revise, change the order, Submit for Validation."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "debt": {
+        "name": "Order from a shop with old debt",
+        "title": "A small order, but the shop already owes a lot",
+        "intro": "The order alone is inside the limit. Together with the old debt it is not.",
+        "meters": ["Credit limit", "Customer owes", "This order"],
+        "steps": [
+          {
+            "label": "Send it for checking",
+            "title": "The rep sends the order",
+            "lead": "The order alone is small, so it goes to the office.",
+            "how": "Click Submit for Validation."
+          },
+          {
+            "label": "Pass it to the owner",
+            "title": "The office passes it on",
+            "lead": "The system refuses the release: $1,082 is over the limit.",
+            "how": "Click Send to Credit Approval."
+          },
+          {
+            "label": "Look at the debt",
+            "title": "The owner looks at the debt",
+            "lead": "Is the old debt late?",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Allow it once",
+                    "title": "The owner allows it once",
+                    "lead": "The limit itself stays the same.",
+                    "how": "Click Approve and Release."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Refuse the order",
+                    "title": "The shop must pay first",
+                    "lead": "The rep tells the shop.",
+                    "how": "Click Reject and write why."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "wrong": {
+        "name": "Mistake in an order",
+        "title": "The office finds a mistake in an order",
+        "intro": "A wrong order is stopped before the goods are touched.",
+        "meters": ["Order status"],
+        "steps": [
+          {
+            "label": "Send it for checking",
+            "title": "The rep sends the order",
+            "lead": "The order waits for the back office.",
+            "how": "Click Submit for Validation."
+          },
+          {
+            "label": "Send it back",
+            "title": "The office sends it back",
+            "lead": "The price or quantity is wrong.",
+            "how": "Click Reject and write why in a comment."
+          },
+          {
+            "label": "Correct it",
+            "title": "The rep corrects it",
+            "lead": "The same order is used, not a new one.",
+            "how": "Click Revise and change it."
+          },
+          {
+            "label": "Send it again",
+            "title": "The rep sends it again",
+            "lead": "This time it is right.",
+            "how": "Click Submit for Validation."
+          },
+          {
+            "label": "Release the order",
+            "title": "The office releases it",
+            "lead": "The goods are promised, but still on the shelf.",
+            "how": "Click Release."
+          }
+        ]
+      },
+      "cancel": {
+        "name": "Cancelled order",
+        "title": "A shop cancels a released order",
+        "intro": "The later the shop cancels, the more people must undo their part.",
+        "meters": ["Order status"],
+        "steps": [
+          {
+            "label": "Take the call",
+            "title": "The shop cancels",
+            "lead": "The goods are still in the warehouse.",
+            "how": "Open the order and see how far it is."
+          },
+          {
+            "label": "Stop picking",
+            "title": "The keeper stops picking",
+            "lead": "Only needed if a pick list was already made.",
+            "how": "Tell the supervisor the pick list number."
+          },
+          {
+            "label": "Cancel the pick list",
+            "title": "The supervisor cancels the pick list",
+            "lead": "A keeper cannot cancel it.",
+            "how": "Click Cancel."
+          },
+          {
+            "label": "Cancel the order",
+            "title": "The office cancels the order",
+            "lead": "The goods are free for other shops.",
+            "how": "Click Cancel.",
+            "note": "Goods already delivered? Then use “Return from a shop”."
+          }
+        ]
+      },
+      "nostock": {
+        "name": "Not enough stock",
+        "title": "The shop wants more than we have",
+        "intro": "The rep sees the stock before promising a date.",
+        "meters": ["Cartons in stock", "On the way"],
+        "steps": [
+          {
+            "label": "See what is free",
+            "title": "The shop asks for 50 cartons",
+            "lead": "The rep sees that only 10 are free.",
+            "how": "Open the Stock Projected Qty report."
+          },
+          {
+            "label": "Agree a later date",
+            "title": "The rep agrees a later date",
+            "lead": "The order says when the shop expects the goods.",
+            "how": "Set the Delivery Date, then Submit for Validation."
+          },
+          {
+            "label": "Buy the missing goods",
+            "title": "The office buys the missing goods",
+            "lead": "The shop’s order is released as well.",
+            "how": "Purchase Orders: Add. Submit."
+          },
+          {
+            "label": "Receive the goods",
+            "title": "The goods arrive",
+            "lead": "Now the order can be picked.",
+            "how": "Purchase Order: Create, then Purchase Receipt. Submit."
+          },
+          {
+            "label": "Send the order out",
+            "title": "The order goes out",
+            "lead": "50 cartons leave for the shop.",
+            "how": "Make the pick list and the delivery note. Submit both."
+          }
+        ]
+      },
+      "price": {
+        "name": "New price",
+        "title": "The owner changes a price",
+        "intro": "Prices live in one place. Everybody else only reads them.",
+        "meters": ["Price of one carton"],
+        "steps": [
+          {
+            "label": "Set the new price",
+            "title": "The owner sets the new price",
+            "lead": "Old orders keep the old price.",
+            "how": "Item Prices: change the Rate, then Save."
+          },
+          {
+            "label": "Sell at the new price",
+            "title": "New orders use it",
+            "lead": "The rep picks the item; the price fills in.",
+            "how": "Nothing to do.",
+            "note": "Today a rep can still type another price on the order. A lock is an open point."
+          }
+        ]
+      },
+      "promo": {
+        "name": "Discount",
+        "title": "The owner gives a discount",
+        "intro": "A rule gives the discount, so nobody has to remember it.",
+        "meters": ["Price of one carton"],
+        "steps": [
+          {
+            "label": "Make the discount rule",
+            "title": "The owner makes the rule",
+            "lead": "For example: 10 cartons or more, 5% off.",
+            "how": "Pricing Rules: Add. Choose item, quantity, dates. Save."
+          },
+          {
+            "label": "Sell with the discount",
+            "title": "The order gets the discount",
+            "lead": "It ends by itself on the last day.",
+            "how": "Add the items. The discount fills in."
+          }
+        ]
+      },
+      "team": {
+        "name": "Sales team follow-up",
+        "title": "The sales supervisor follows the team",
+        "intro": "A rep sees their own shops. The sales supervisor sees every shop, but releases nothing.",
+        "meters": ["Orders this week", "Bills not paid"],
+        "steps": [
+          {
+            "label": "Check the team’s orders",
+            "title": "The supervisor checks the orders",
+            "lead": "Which orders are stuck, and why?",
+            "how": "Sales Orders: filter by status. Open Sales Analytics."
+          },
+          {
+            "label": "Ask the rep",
+            "title": "The supervisor asks a rep",
+            "lead": "A rejected order must be corrected today.",
+            "how": "Add a comment on the order and name the rep."
+          },
+          {
+            "label": "Send it again",
+            "title": "The rep sends it again",
+            "lead": "The office releases it, not the supervisor.",
+            "how": "Click Revise, correct it, Submit for Validation."
+          }
+        ]
+      }
+    }
+  }
+}

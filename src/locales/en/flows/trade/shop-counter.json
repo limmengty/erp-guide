@@ -1,0 +1,93 @@
+{
+  "flow": {
+    "trade": {
+      "shift": {
+        "name": "Shift at the till",
+        "title": "A shift at the till",
+        "intro": "No order and no delivery. Goods and money change hands at the counter.",
+        "meters": ["Bottles for sale", "Cash in drawer", "Sales in the books"],
+        "question": "When do sales reach the books?",
+        "answers": ["At each sale", "When the shift closes", "When the shift opens"],
+        "steps": [
+          {
+            "label": "Open the shift",
+            "title": "The cashier opens the shift",
+            "lead": "Count the starting cash.",
+            "how": "Point of Sale: enter the opening amount. Submit."
+          },
+          {
+            "label": "Sell 2 bottles",
+            "title": "A customer buys 2 bottles",
+            "lead": "Goods and money change hands together.",
+            "how": "Add the items, Checkout, choose Cash or KHQR, Complete Order."
+          },
+          {
+            "label": "Close the shift",
+            "title": "The cashier closes the shift",
+            "lead": "Count the drawer and explain any gap.",
+            "how": "Close the POS, enter the counted cash. Submit."
+          },
+          {
+            "label": "Make one invoice",
+            "title": "All sales become one invoice",
+            "lead": "One document for the whole shift.",
+            "how": "Made by the system at closing."
+          }
+        ]
+      },
+      "tillreturn": {
+        "name": "Return at the till",
+        "title": "A customer returns goods at the till",
+        "intro": "The cashier starts from the old sale, so price and batch are right.",
+        "meters": ["Bottles for sale", "Cash in drawer"],
+        "steps": [
+          {
+            "label": "Find the old sale",
+            "title": "The customer brings 1 bottle back",
+            "lead": "The cashier looks for the sale.",
+            "how": "Point of Sale: Recent Orders. Find the sale."
+          },
+          {
+            "label": "Give the money back",
+            "title": "The cashier gives the money back",
+            "lead": "The bottle is for sale again.",
+            "how": "Click Return, keep the returned line, check Batch No, Complete Order.",
+            "note": "Always fill in Batch No. Without it the shift may not close."
+          }
+        ]
+      },
+      "tillgap": {
+        "name": "Cash does not match",
+        "title": "The cash does not match",
+        "intro": "The cashier cannot undo a closing. Only the owner can.",
+        "meters": ["System says", "Cashier counted"],
+        "steps": [
+          {
+            "label": "Count the drawer",
+            "title": "The cashier counts $5 less",
+            "lead": "Count again before submitting.",
+            "how": "Enter what is really there, and write why."
+          },
+          {
+            "label": "Read the closing",
+            "title": "The accountant reads the closing",
+            "lead": "Counted against expected, for cash and KHQR.",
+            "how": "Open the closing entry."
+          },
+          {
+            "label": "Ask the owner",
+            "title": "The accountant asks the owner",
+            "lead": "Was it a mistake in counting?",
+            "how": "Add a comment on the closing."
+          },
+          {
+            "label": "Cancel the closing",
+            "title": "The owner cancels the closing",
+            "lead": "The cashier can close the shift again.",
+            "how": "Click Cancel."
+          }
+        ]
+      }
+    }
+  }
+}

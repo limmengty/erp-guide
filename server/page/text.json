@@ -1,0 +1,36 @@
+{
+  "en": {
+    "title": "Enter the access code",
+    "lead": "This guide is private. Ask the person who sent you the link for the code.",
+    "label": "Access code",
+    "open": "Open the guide",
+    "opening": "Opening…",
+    "show": "Show",
+    "hide": "Hide",
+    "theme": "Light or dark",
+    "language": "Language",
+    "empty": "Type the code first.",
+    "wrong": "This code is not right. Tries left: {n}",
+    "wait": "Too many wrong codes. Wait, then try again.",
+    "waitTime": "Wait {time}",
+    "offline": "No connection. Try again.",
+    "cookie": "The code is right, but the browser did not keep it. Allow cookies and use the https address."
+  },
+  "km": {
+    "title": "បញ្ចូលលេខកូដចូលមើល",
+    "lead": "ការណែនាំនេះមិនបើកជាសាធារណៈទេ។ សូមសុំលេខកូដពីអ្នកដែលផ្ញើតំណនេះមក។",
+    "label": "លេខកូដចូលមើល",
+    "open": "បើកការណែនាំ",
+    "opening": "កំពុងបើក…",
+    "show": "បង្ហាញ",
+    "hide": "លាក់",
+    "theme": "ភ្លឺ ឬងងឹត",
+    "language": "ភាសា",
+    "empty": "សូមវាយលេខកូដជាមុនសិន។",
+    "wrong": "លេខកូដមិនត្រឹមត្រូវទេ។ នៅសល់ {n} ដងទៀត",
+    "wait": "វាយខុសច្រើនដងពេក។ សូមរង់ចាំ រួចសាកម្តងទៀត។",
+    "waitTime": "រង់ចាំ {time}",
+    "offline": "គ្មានការតភ្ជាប់ទេ។ សូមសាកម្តងទៀត។",
+    "cookie": "លេខកូដត្រឹមត្រូវ ប៉ុន្តែកម្មវិធីរុករកមិនបានរក្សាទុកទេ។ សូមអនុញ្ញាតខូគី (cookie) ហើយប្រើអាសយដ្ឋាន https។"
+  }
+}

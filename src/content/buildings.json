@@ -1,0 +1,20 @@
+{
+  "trade": {
+    "adm": "off",
+    "ssv": "rep",
+    "own": "app",
+    "off": "off",
+    "rep": "rep",
+    "ssu": "team",
+    "wh": "wh",
+    "drv": "drv",
+    "cus": "cus",
+    "sup": "sup",
+    "ext": "wh",
+    "till": "till",
+    "acc": "acc"
+  },
+  "shop": { "sup": "sup", "cus": "cus", "off": "off", "wh": "wh", "drv": "till", "acc": "acc" },
+  "make": { "sup": "sup", "cus": "cus", "off": "off", "rep": "rep", "wh": "wh", "drv": "drv", "ext": "prod", "acc": "acc" },
+  "serv": { "cus": "cus", "off": "off", "rep": "rep", "drv": "team", "acc": "acc" }
+}

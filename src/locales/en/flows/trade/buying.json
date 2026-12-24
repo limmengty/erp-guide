@@ -1,0 +1,253 @@
+{
+  "flow": {
+    "trade": {
+      "buy": {
+        "name": "Low stock, buy more",
+        "title": "Stock is running low",
+        "intro": "A purchase up to $1,000. The office can order without the owner.",
+        "meters": ["Cartons in stock", "We owe", "Cash"],
+        "question": "When do we owe the supplier?",
+        "answers": ["When we order", "When the goods arrive", "When the bill comes in"],
+        "steps": [
+          {
+            "label": "Ask for more goods",
+            "title": "The warehouse asks for goods",
+            "lead": "Stock is low, so the keeper asks to buy 50.",
+            "how": "Material Requests: Add, purpose Purchase. Submit."
+          },
+          {
+            "label": "Order from the supplier",
+            "title": "The office orders from the supplier",
+            "lead": "A promise to buy. Nothing is owed yet.",
+            "how": "Material Request: Create, then Purchase Order. Submit.",
+            "more": "$450 plus 10% VAT is $495, so no approval is needed."
+          },
+          {
+            "label": "Receive the goods",
+            "title": "The goods arrive",
+            "lead": "The keeper counts them. Stock goes up now.",
+            "how": "Purchase Order: Create, then Purchase Receipt. Add batch and expiry. Submit."
+          },
+          {
+            "label": "Record the bill",
+            "title": "The supplier’s bill comes in",
+            "lead": "Now we owe the supplier.",
+            "how": "Purchase Receipt: Create, then Purchase Invoice. Submit."
+          },
+          {
+            "label": "Pay the supplier",
+            "title": "We pay the supplier",
+            "lead": "The debt is cleared and cash goes down.",
+            "how": "Purchase Invoice: Create, then Payment. Submit."
+          }
+        ]
+      },
+      "bigbuy": {
+        "name": "Purchase over $1,000",
+        "title": "A purchase over $1,000",
+        "intro": "Large purchases wait for the owner. A purchase of $0 waits as well.",
+        "meters": ["Office may buy up to", "This purchase"],
+        "steps": [
+          {
+            "label": "Ask for approval",
+            "title": "The office asks for approval",
+            "lead": "The Submit button is not offered above $1,000.",
+            "how": "Click Submit for Approval."
+          },
+          {
+            "label": "Decide yes or no",
+            "title": "The owner decides",
+            "lead": "Do we need it, and is the price right?",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Send it to the supplier",
+                    "title": "The order goes to the supplier",
+                    "lead": "From here it is a normal purchase.",
+                    "how": "The owner clicks Approve. The office prints and sends it."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Send it back",
+                    "title": "It goes back to the office",
+                    "lead": "The owner writes why.",
+                    "how": "Click Reject."
+                  },
+                  {
+                    "label": "Change and ask again",
+                    "title": "The office changes it",
+                    "lead": "Then the office asks again.",
+                    "how": "Click Revise, change it, Submit for Approval."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "compare": {
+        "name": "Compare supplier prices",
+        "title": "Asking suppliers for a price",
+        "intro": "For a new or expensive item, the office compares prices before it buys.",
+        "meters": ["Prices received"],
+        "steps": [
+          {
+            "label": "Prepare the request",
+            "title": "The office prepares the request",
+            "lead": "The office can write it, but not submit it.",
+            "how": "Requests for Quotation: Add items and suppliers. Save."
+          },
+          {
+            "label": "Send the request",
+            "title": "The owner sends it",
+            "lead": "Two suppliers are asked.",
+            "how": "Check it, then Submit."
+          },
+          {
+            "label": "Enter the prices",
+            "title": "The prices come back",
+            "lead": "The office enters both offers.",
+            "how": "Supplier Quotations: Add. Submit."
+          },
+          {
+            "label": "Order the best one",
+            "title": "The office orders the best one",
+            "lead": "Price, quality and delivery time count.",
+            "how": "Supplier Quotation: Create, then Purchase Order."
+          }
+        ]
+      },
+      "baddel": {
+        "name": "Short or damaged delivery",
+        "title": "Goods arrive short or damaged",
+        "intro": "We ordered 50. The keeper books what really came.",
+        "meters": ["Cartons in stock", "Not for sale", "Still to come"],
+        "steps": [
+          {
+            "label": "Count what arrived",
+            "title": "Only 48 cartons arrive",
+            "lead": "3 of them are damaged.",
+            "how": "Count before signing the driver’s paper."
+          },
+          {
+            "label": "Book what came",
+            "title": "The keeper books what came",
+            "lead": "45 to the shelf, 3 to Rejected-Expired.",
+            "how": "Use two lines with two warehouses. Submit."
+          },
+          {
+            "label": "Tell the office",
+            "title": "The keeper tells the office",
+            "lead": "The office calls the supplier.",
+            "how": "Add a comment with a photo."
+          },
+          {
+            "label": "Ask for the missing 2",
+            "title": "The office asks for the missing 2",
+            "lead": "The order stays open until they come.",
+            "how": "Open the purchase order. Follow what is still to receive."
+          }
+        ]
+      },
+      "sendback": {
+        "name": "Return to the supplier",
+        "title": "We send goods back to the supplier",
+        "intro": "The goods go back first. Then we owe less.",
+        "meters": ["Not for sale", "We owe"],
+        "steps": [
+          {
+            "label": "Send back 3 cartons",
+            "title": "The keeper sends back 3 cartons",
+            "lead": "They leave our stock.",
+            "how": "Purchase Receipt: Create, then Purchase Return. Submit."
+          },
+          {
+            "label": "Lower what we owe",
+            "title": "The accountant lowers the debt",
+            "lead": "This is called a debit note.",
+            "how": "Purchase Invoice: Create, then Return / Debit Note. Submit."
+          }
+        ]
+      },
+      "newsup": {
+        "name": "New supplier",
+        "title": "We start with a new supplier",
+        "intro": "Only the owner can add a supplier. That protects the company’s money.",
+        "meters": ["Suppliers"],
+        "steps": [
+          {
+            "label": "Find a supplier",
+            "title": "The office finds a supplier",
+            "lead": "The office sends the details to the owner.",
+            "how": "Send name, tax number and bank details."
+          },
+          {
+            "label": "Add the supplier",
+            "title": "The owner adds it",
+            "lead": "Is it a real company?",
+            "how": "Suppliers: Add Supplier, then Save."
+          },
+          {
+            "label": "Start ordering",
+            "title": "The office can order",
+            "lead": "The supplier is now in the list.",
+            "how": "Purchase Orders: Add."
+          }
+        ]
+      },
+      "landed": {
+        "name": "Import costs",
+        "title": "Goods from abroad cost more",
+        "intro": "Transport and customs belong in the cost of the goods.",
+        "meters": ["Cost of one carton"],
+        "steps": [
+          {
+            "label": "Receive the goods",
+            "title": "The goods arrive from abroad",
+            "lead": "Booked at the supplier’s price first.",
+            "how": "Make the receipt from the purchase order. Submit."
+          },
+          {
+            "label": "Add the extra cost",
+            "title": "The supervisor adds the extra cost",
+            "lead": "$50 transport over 50 cartons is $1 each.",
+            "how": "Landed Cost Vouchers: Add the receipt and the costs. Submit."
+          }
+        ]
+      },
+      "cancelpo": {
+        "name": "Cancelled purchase",
+        "title": "We cancel a purchase",
+        "intro": "Only the owner can cancel an approved purchase.",
+        "meters": ["Order status"],
+        "steps": [
+          {
+            "label": "Ask to cancel",
+            "title": "The office asks to cancel",
+            "lead": "The supplier cannot deliver in time.",
+            "how": "Add a comment on the purchase order."
+          },
+          {
+            "label": "Cancel the purchase",
+            "title": "The owner cancels it",
+            "lead": "Possible only while nothing has arrived.",
+            "how": "Click Cancel."
+          },
+          {
+            "label": "Tell the supplier",
+            "title": "The office tells the supplier",
+            "lead": "And looks for another one.",
+            "how": "Call or write to the supplier."
+          }
+        ]
+      }
+    }
+  }
+}

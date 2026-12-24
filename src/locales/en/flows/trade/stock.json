@@ -1,0 +1,264 @@
+{
+  "flow": {
+    "trade": {
+      "move": {
+        "name": "Transfer to another branch",
+        "title": "Moving goods to another branch",
+        "intro": "Goods on the road belong to neither shelf. The system shows them as “in transit”.",
+        "meters": ["Main warehouse", "In transit", "Other branch"],
+        "question": "On the road, where are the 20 cartons?",
+        "answers": ["In the main warehouse", "In transit", "In the other branch"],
+        "steps": [
+          {
+            "label": "Send 20 cartons",
+            "title": "The main warehouse sends 20",
+            "lead": "The cartons are on the road, on no shelf.",
+            "how": "Stock Entries: Material Transfer, tick Add to Transit. Submit."
+          },
+          {
+            "label": "Share the document",
+            "title": "The sender shares the document",
+            "lead": "Each keeper sees only their own branch.",
+            "how": "Click Share and choose the other keeper.",
+            "note": "An automatic share is an idea, not built."
+          },
+          {
+            "label": "Receive the goods",
+            "title": "The other branch receives them",
+            "lead": "Count them, then accept them.",
+            "how": "Open the transfer: End Transit. Choose your warehouse. Submit."
+          }
+        ]
+      },
+      "damage": {
+        "name": "Damaged goods",
+        "title": "Goods are damaged",
+        "intro": "Nobody can remove stock alone. A second person must agree.",
+        "meters": ["Cartons in stock"],
+        "question": "When does stock change?",
+        "answers": ["When the keeper asks", "When the supervisor approves", "When the carton breaks"],
+        "steps": [
+          {
+            "label": "Ask to write off 2",
+            "title": "The keeper asks to write off 2",
+            "lead": "Only a request. Stock does not change yet.",
+            "how": "Stock Entries: Material Issue. Click Request Write-off."
+          },
+          {
+            "label": "Decide yes or no",
+            "title": "The supervisor decides",
+            "lead": "Is the damage real?",
+            "how": "Choose an ending below.",
+            "more": "The owner can decide too, if their profile includes the stock supervisor.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Approve the write-off",
+                    "title": "The 2 cartons are removed",
+                    "lead": "Stock goes down and the loss is recorded.",
+                    "how": "Click Approve Write-off."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Send it back",
+                    "title": "It goes back to the keeper",
+                    "lead": "Stock stays the same.",
+                    "how": "Click Reject."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expired": {
+        "name": "Expired goods",
+        "title": "Goods reach their expiry date",
+        "intro": "Look every week, so goods are sold before they expire.",
+        "meters": ["Cartons for sale", "Not for sale"],
+        "steps": [
+          {
+            "label": "Look at expiry dates",
+            "title": "The keeper looks at the dates",
+            "lead": "Which batches end soon?",
+            "how": "Open the Batch Item Expiry Status report."
+          },
+          {
+            "label": "Warn the office",
+            "title": "The keeper warns the office",
+            "lead": "A quick sale is better than a loss.",
+            "how": "Send the list to the office."
+          },
+          {
+            "label": "Take goods off the shelf",
+            "title": "Expired goods leave the shelf",
+            "lead": "Nobody can sell them by mistake.",
+            "how": "Material Transfer to Rejected-Expired. Submit."
+          },
+          {
+            "label": "Ask to write them off",
+            "title": "The keeper asks to write them off",
+            "lead": "The supervisor must agree.",
+            "how": "Material Issue. Click Request Write-off."
+          },
+          {
+            "label": "Approve the write-off",
+            "title": "The supervisor approves",
+            "lead": "The loss is recorded.",
+            "how": "Click Approve Write-off."
+          }
+        ]
+      },
+      "count": {
+        "name": "Stock count",
+        "title": "Counting the stock",
+        "intro": "The count finds the difference between the shelf and the system.",
+        "meters": ["System says", "Keeper counted"],
+        "question": "When is the system corrected?",
+        "answers": ["When the keeper counts", "When the count is saved", "When the supervisor submits"],
+        "steps": [
+          {
+            "label": "Count the shelf",
+            "title": "The keeper counts 37",
+            "lead": "The system says 40. Nothing changes yet.",
+            "how": "Stock Reconciliations: enter the counted quantity. Save."
+          },
+          {
+            "label": "Check the difference",
+            "title": "The supervisor looks at the gap",
+            "lead": "3 cartons are missing. Count again?",
+            "how": "Open the draft and check the difference."
+          },
+          {
+            "label": "Confirm the count",
+            "title": "The system is corrected",
+            "lead": "The system now matches the shelf.",
+            "how": "Click Submit."
+          }
+        ]
+      },
+      "found": {
+        "name": "Extra goods found",
+        "title": "The keeper finds extra goods",
+        "intro": "Adding stock without a supplier also needs a second person.",
+        "meters": ["Cartons in stock"],
+        "steps": [
+          {
+            "label": "Ask to add 3 cartons",
+            "title": "The keeper finds 3 cartons",
+            "lead": "They are on no paper.",
+            "how": "Stock Entries: Material Receipt. Click Request Stock-in.",
+            "note": "This approval was read from the test site. Check that the live site has it."
+          },
+          {
+            "label": "Ask where they came from",
+            "title": "The supervisor asks where they came from",
+            "lead": "Perhaps a receipt was forgotten.",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Approve the stock",
+                    "title": "The 3 cartons are added",
+                    "lead": "They can now be sold.",
+                    "how": "Click Approve Stock-in."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Send it back",
+                    "title": "It goes back to the keeper",
+                    "lead": "The keeper books it with the right paper.",
+                    "how": "Click Reject."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repack": {
+        "name": "Repack into small packs",
+        "title": "Making small packs from big ones",
+        "intro": "One item goes out and another comes in, on one document.",
+        "meters": ["Big cartons", "Small packs"],
+        "steps": [
+          {
+            "label": "Ask to repack",
+            "title": "The keeper asks to repack",
+            "lead": "1 carton becomes 12 packs.",
+            "how": "Stock Entries: Repack. Click Request Repack.",
+            "note": "This approval was read from the test site. Check that the live site has it."
+          },
+          {
+            "label": "Compare both sides",
+            "title": "The supervisor compares both sides",
+            "lead": "Do the quantities and the value match?",
+            "how": "Choose an ending below.",
+            "choices": [
+              {
+                "name": "Approve",
+                "steps": [
+                  {
+                    "label": "Approve the repack",
+                    "title": "The packs are in stock",
+                    "lead": "One carton less, 12 packs more.",
+                    "how": "Click Approve Repack."
+                  }
+                ]
+              },
+              {
+                "name": "Reject",
+                "steps": [
+                  {
+                    "label": "Send it back",
+                    "title": "It goes back to the keeper",
+                    "lead": "The keeper corrects the numbers.",
+                    "how": "Click Reject."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "undo": {
+        "name": "Wrong stock movement",
+        "title": "A stock movement was wrong",
+        "intro": "A submitted document cannot be changed. It is cancelled and made again.",
+        "meters": ["Main warehouse", "Other branch"],
+        "steps": [
+          {
+            "label": "Report the mistake",
+            "title": "The keeper reports the mistake",
+            "lead": "20 cartons were moved instead of 2.",
+            "how": "Tell the supervisor the document number."
+          },
+          {
+            "label": "Cancel the movement",
+            "title": "The supervisor cancels it",
+            "lead": "The goods go back on paper.",
+            "how": "Click Cancel."
+          },
+          {
+            "label": "Make it again",
+            "title": "The keeper makes it again",
+            "lead": "This time with 2 cartons.",
+            "how": "Make a new Material Transfer. Submit."
+          }
+        ]
+      }
+    }
+  }
+}

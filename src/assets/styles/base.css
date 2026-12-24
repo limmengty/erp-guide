@@ -1,0 +1,79 @@
+/* Only the guide uses these: folding groups, popups, scroll areas. */
+/* Reka UI sets the height of the content it opens. */
+@keyframes open-height {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--reka-collapsible-content-height, var(--reka-accordion-content-height));
+    opacity: 1;
+  }
+}
+@keyframes close-height {
+  from {
+    height: var(--reka-collapsible-content-height, var(--reka-accordion-content-height));
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.fold {
+  overflow: hidden;
+}
+.fold[data-state='open'] {
+  animation: open-height 0.24s var(--ease);
+}
+.fold[data-state='closed'] {
+  animation: close-height 0.2s var(--ease);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.popup {
+  z-index: 10;
+  padding: 4px;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: var(--round-l);
+  box-shadow: var(--shadow-m);
+  animation: pop-in 0.16s ease-out;
+}
+
+/* A thin, quiet bar. It gets darker when the pointer is in the area. */
+.scroll {
+  --thumb: var(--line);
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.scroll:hover {
+  --thumb: var(--line2);
+}
+.scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll::-webkit-scrollbar-track,
+.scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--round-m);
+  background-color: var(--thumb);
+  background-clip: padding-box;
+}
+.scroll::-webkit-scrollbar-thumb:is(:hover, :active) {
+  background-color: var(--dim);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
+}

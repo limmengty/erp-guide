@@ -1,0 +1,22 @@
+[
+  {
+    "id": "job",
+    "meters": [0, "$0", "$500"],
+    "quiz": { "answer": 0, "step": 4 },
+    "steps": [
+      { "from": "cus", "to": "rep", "road": "cr", "cargo": "order", "doc": "Quotation" },
+      { "from": "rep", "to": "off", "road": "ro", "cargo": "order", "doc": "Sales Order" },
+      { "from": "off", "to": "drv", "road": "ot", "cargo": "order", "doc": "Project" },
+      { "from": "drv", "to": "cus", "road": "dc", "cargo": "goods", "doc": "Timesheet", "set": { "0": 20 } },
+      { "from": "acc", "to": "cus", "road": "ca", "cargo": "order", "doc": "Sales Invoice", "set": { "1": "$600" } },
+      {
+        "from": "cus",
+        "to": "acc",
+        "road": "ca",
+        "cargo": "money",
+        "doc": "Payment Entry",
+        "set": { "1": "$0", "2": "$1,100" }
+      }
+    ]
+  }
+]

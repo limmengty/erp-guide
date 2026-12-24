@@ -1,0 +1,271 @@
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/gate/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Khmer Variable';
+  src: url('/gate/khmer.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+[hidden] {
+  display: none !important;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+.logo {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.name {
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.name b {
+  font-weight: 600;
+}
+.tools,
+.languages {
+  display: flex;
+  align-items: center;
+}
+.tools {
+  gap: 8px;
+  margin-left: auto;
+}
+.tools button {
+  height: 34px;
+  padding: 0 10px;
+  color: var(--dim);
+}
+.tools button:hover {
+  background: var(--g2);
+  color: var(--ink);
+}
+.languages [aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.theme {
+  display: grid;
+  place-items: center;
+  width: 34px;
+}
+.tools .theme {
+  padding: 0;
+}
+.theme svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.theme path {
+  fill: currentColor;
+}
+
+main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 8px 16px 64px;
+}
+.box {
+  width: min(400px, 100%);
+  padding: 28px 32px 32px;
+}
+.scene {
+  display: block;
+  width: 184px;
+  margin: 0 auto 20px;
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+:lang(km) h1 {
+  line-height: 1.6;
+}
+form {
+  display: grid;
+  margin-top: 20px;
+}
+label {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.entry {
+  position: relative;
+}
+.box :is(.field, .button) {
+  height: 44px;
+}
+.field {
+  padding-right: 80px;
+  font-size: var(--text-l);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+/* Edge adds its own button next to ours. */
+.field::-ms-reveal {
+  display: none;
+}
+.show {
+  position: absolute;
+  inset: 5px 5px 5px auto;
+  padding: 0 10px;
+  border-radius: var(--round-s);
+  background: var(--base);
+  color: var(--dim);
+  font-size: var(--text-s);
+}
+.show:hover {
+  background: var(--g2);
+  color: var(--ink);
+}
+/* The place for a message is kept, so the button does not jump. */
+#message {
+  min-height: 1.5em;
+  margin: 6px 0 10px;
+  color: var(--bad);
+  font-size: var(--text-s);
+}
+:lang(km) #message {
+  min-height: 1.7em;
+}
+.button.main:disabled {
+  background: var(--g2);
+  color: var(--dim);
+  opacity: 1;
+}
+
+.pt {
+  fill: var(--pt);
+}
+.pl {
+  fill: var(--pl);
+}
+.pr {
+  fill: var(--pr);
+}
+.road {
+  fill: var(--road);
+}
+.shade {
+  fill: var(--sh);
+}
+.wall-l {
+  fill: var(--bl0);
+}
+.wall-r {
+  fill: var(--br0);
+}
+.roof {
+  fill: var(--kt0);
+}
+.roof-l {
+  fill: var(--kl0);
+}
+.roof-r {
+  fill: var(--kr0);
+}
+.vent {
+  fill: var(--bt0);
+}
+.box-t {
+  fill: var(--ct0);
+}
+.box-l {
+  fill: var(--cl0);
+}
+.box-r {
+  fill: var(--cr0);
+}
+.sign {
+  fill: var(--acc0);
+}
+.glass {
+  fill: var(--gs0);
+}
+.leaf {
+  fill: var(--dr0);
+}
+.inside,
+.opened .glass {
+  fill: var(--mt0);
+}
+.leaf.left {
+  transform-origin: 15px 0;
+}
+.leaf.right {
+  transform-origin: 29px 0;
+}
+.opened .leaf {
+  transform: scaleX(0.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glass {
+    transition: fill 0.16s;
+  }
+  .g2 {
+    transition-delay: 0.05s;
+  }
+  .g3 {
+    transition-delay: 0.1s;
+  }
+  .g4 {
+    transition-delay: 0.15s;
+  }
+  .g5 {
+    transition-delay: 0.2s;
+  }
+  .leaf {
+    transition: transform 0.28s var(--ease) 0.12s;
+  }
+}
+@media (max-width: 560px) {
+  header {
+    padding: 12px 16px;
+  }
+  .tools button {
+    height: 44px;
+  }
+  .theme {
+    width: 44px;
+  }
+  main {
+    place-items: start center;
+    padding-bottom: 24px;
+  }
+  .box {
+    padding: 20px 20px 24px;
+  }
+  .scene {
+    width: 150px;
+    margin-bottom: 14px;
+  }
+}

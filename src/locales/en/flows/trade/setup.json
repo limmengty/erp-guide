@@ -1,0 +1,154 @@
+{
+  "flow": {
+    "trade": {
+      "newuser": {
+        "name": "New person starts",
+        "title": "A new person starts work",
+        "intro": "The person gets a job profile. The profile decides what they can do and see.",
+        "meters": ["Users"],
+        "steps": [
+          {
+            "label": "Ask for an account",
+            "title": "The owner asks for an account",
+            "lead": "Which job, and which branch?",
+            "how": "Tell the admin the name, job and branch."
+          },
+          {
+            "label": "Make the user",
+            "title": "The admin makes the user",
+            "lead": "One profile for each job.",
+            "how": "Users: Add User. Choose the Role Profile. Save."
+          },
+          {
+            "label": "Set what they see",
+            "title": "The admin sets what they see",
+            "lead": "A rep: own shops. A keeper: own warehouse.",
+            "how": "User Permissions: Add the warehouse, driver or sales person."
+          },
+          {
+            "label": "Send the sign-in email",
+            "title": "The person signs in",
+            "lead": "They see only the pages of their job.",
+            "how": "Send the welcome email."
+          }
+        ]
+      },
+      "leaves": {
+        "name": "Person leaves",
+        "title": "A person leaves",
+        "intro": "The account is closed the same day. The history stays.",
+        "meters": ["Active users"],
+        "steps": [
+          {
+            "label": "Tell the admin",
+            "title": "The owner tells the admin",
+            "lead": "On the last working day.",
+            "how": "Tell the admin the name and the date."
+          },
+          {
+            "label": "Close the account",
+            "title": "The admin closes the account",
+            "lead": "Do not delete it: old documents keep the name.",
+            "how": "Open the user, untick Enabled. Save."
+          },
+          {
+            "label": "Move the shops",
+            "title": "The office moves the shops",
+            "lead": "Another rep takes them over.",
+            "how": "Change Sales Team on each customer."
+          }
+        ]
+      },
+      "newitem": {
+        "name": "New product",
+        "title": "We start selling a new product",
+        "intro": "Three people prepare it: the admin, the owner and the office.",
+        "meters": ["Products"],
+        "steps": [
+          {
+            "label": "Ask for the product",
+            "title": "The office asks for a new product",
+            "lead": "Name, unit and whether it can expire.",
+            "how": "Send the details to the admin."
+          },
+          {
+            "label": "Add the product",
+            "title": "The admin adds the product",
+            "lead": "Batch and expiry date are switched on here.",
+            "how": "Items: Add Item. Tick Has Batch No and Has Expiry Date. Save."
+          },
+          {
+            "label": "Set the price",
+            "title": "The owner sets the price",
+            "lead": "Without a price it could be sold for $0.",
+            "how": "Item Prices: Add. Choose the price list. Save."
+          },
+          {
+            "label": "Buy the first goods",
+            "title": "The office buys the first goods",
+            "lead": "When they arrive, reps can sell them.",
+            "how": "Purchase Orders: Add the new item."
+          }
+        ]
+      },
+      "truck": {
+        "name": "New truck or driver",
+        "title": "A new truck or driver",
+        "intro": "A driver sees only the trips in their own name, so the name must exist first.",
+        "meters": ["Drivers"],
+        "steps": [
+          {
+            "label": "Ask for it",
+            "title": "The owner asks for it",
+            "lead": "Driver’s name and truck number.",
+            "how": "Tell the admin the details."
+          },
+          {
+            "label": "Add the truck",
+            "title": "The admin adds the truck",
+            "lead": "Number plate and model.",
+            "how": "Vehicles: Add. Save."
+          },
+          {
+            "label": "Link the driver",
+            "title": "The admin links the driver",
+            "lead": "Now the driver can make trips.",
+            "how": "Drivers: Add. Then a User Permission for that driver."
+          }
+        ]
+      },
+      "branch": {
+        "name": "New warehouse",
+        "title": "We open a new warehouse",
+        "intro": "Each keeper works in one branch, so a new branch needs its own warehouses.",
+        "meters": ["Branches"],
+        "steps": [
+          {
+            "label": "Ask for the branch",
+            "title": "The owner opens a branch",
+            "lead": "Where is it, and who works there?",
+            "how": "Tell the admin the name and the keeper."
+          },
+          {
+            "label": "Add the warehouses",
+            "title": "The admin adds the warehouses",
+            "lead": "One for sale, one for damaged goods.",
+            "how": "Warehouses: Add Sellable and Rejected-Expired. Save."
+          },
+          {
+            "label": "Give the keeper access",
+            "title": "The keeper gets access",
+            "lead": "The keeper sees only this branch.",
+            "how": "User Permissions: Add the new warehouses."
+          },
+          {
+            "label": "Send the first goods",
+            "title": "The first goods are sent",
+            "lead": "From the main warehouse, by transfer.",
+            "how": "Material Transfer. Submit."
+          }
+        ]
+      }
+    }
+  }
+}

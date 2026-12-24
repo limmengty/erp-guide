@@ -1,0 +1,18 @@
+{
+  "trade": {
+    "adm": [["own"], []],
+    "ssv": [["off"], ["own"]],
+    "own": [[], ["acc"]],
+    "off": [["own"], ["own"], ["acc"]],
+    "rep": [["off", "ssv"], ["off"], ["own"]],
+    "ssu": [["own"]],
+    "wh": [["ssu"], ["ssu"], ["ssu"]],
+    "drv": [["wh"], ["off"]],
+    "ext": [[]],
+    "till": [["own"], ["own"]],
+    "acc": [["off"], ["own"]]
+  },
+  "shop": { "drv": [[]] },
+  "make": { "acc": [["off"], []] },
+  "serv": { "acc": [["off"], []] }
+}
