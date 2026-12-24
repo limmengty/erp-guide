@@ -3,7 +3,7 @@ import prettier from 'eslint-config-prettier/flat'
 import vue from 'eslint-plugin-vue'
 
 export default defineConfigWithVueTs(
-  { ignores: ['dist/**'] },
+  { ignores: ['dist/**', '.vercel/**'] },
   vue.configs['flat/recommended'],
   vueTsConfigs.recommended,
   prettier,

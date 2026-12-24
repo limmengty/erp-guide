@@ -3,3 +3,4 @@ pnpm-lock.yaml
 src/content/**/*.json
 src/locales/**/*.json
 server/page/page.html
+.vercel
